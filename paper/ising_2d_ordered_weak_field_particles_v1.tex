@@ -1,0 +1,594 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+\hypersetup{
+  pdftitle={Weak Magnetic Fields Create Arbitrarily Many Stable Particles in the Ordered Planar Ising Scaling Limit},
+  pdfauthor={Dave Goel}
+}
+
+\setlist[enumerate,1]{label=(\roman*)}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+
+\title[Arbitrarily Many Stable Particles in the Ordered Planar Ising Scaling Limit]{Weak Magnetic Fields Create Arbitrarily Many Stable Particles in the Ordered Planar Ising Scaling Limit}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B20; Secondary 81T08, 82B26, 60K35}
+\keywords{planar Ising model, scaling limit, spectral breakup, stable particles, confinement, Airy function, correlation inequalities}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25630120}{December 25, 2026, 13:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/XMKRR.NCGDH}{mathpreprints.org/XMKRR.NCGDH}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+In 1978 McCoy and Wu predicted what a weak magnetic field does to the ordered phase of the planar Ising model near its critical temperature. Without a field the two-point function has a cut in momentum space starting at twice the zero-field interface mass $\kappa$. By perturbation theory they predicted that in a weak field the cut breaks up into a sequence of isolated poles corresponding to stable particles, and computed leading approximations for their positions and residues. We prove the qualitative spectral breakup and quantitative particle-counting and mass bounds for the scaling limit. For every nonzero magnetic perturbation $u$, the smallest mass $m(u)$ is strictly larger than $\mu=2\kappa$, and the mass spectral measure below $2\mu$ is purely atomic with finitely many isolated atoms, each belonging to at least one stable particle created by the field. As $u\to0$, every fixed open subinterval of $(\mu,2\mu)$ contains at least $c\log\frac1u$ distinct atoms of the spectral measure and at least $\frac cu$ stable particles counted with multiplicity, giving a lower bound of the expected order. Moreover, for every $n$ the $n$th smallest particle mass $m_n(u)$ is bounded above by the $n$th level in the Airy formula of McCoy and Wu to leading order in $u^{2/3}$. Matching lower bounds for the masses, the individual residues, and the dynamical identification of the particles as bound pairs of walls remain open. The proofs are short. They combine inequalities of Griffiths, Ginibre, Lebowitz, Newman, and Griffiths, Hurst and Sherman with the known theory without a field, Kramers--Wannier duality, and a theorem that all states of the theory in a field consist of particles.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/XMKRR.NCGDH}{mathpreprints.org/XMKRR.NCGDH} and \href{https://github.com/david44hello/paper_2d-ising-ordered-weak-field-particles/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 13:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25630120}{doi:10.5281/zenodo.25630120} (latest \href{https://doi.org/10.5281/zenodo.25630119}{25630119}) \textperiodcentered{} \href{https://github.com/david44hello/paper_2d-ising-ordered-weak-field-particles/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:introN}
+\begin{itemize}[leftmargin=*]
+\item We prove breakup of the zero-field cut in the two-point function of the ordered planar Ising scaling limit throughout the mass interval $[\mu,2\mu]$ into isolated poles, and show that these poles become dense on $[\mu,2\mu]$ when the field tends to zero, as predicted by McCoy and Wu in 1978. In every open subinterval of $(\mu,2\mu)$ there are at least $c\log\frac1u$ distinct poles and at least $\frac cu$ stable particles (counted with multiplicity) for a weak field $u$ in its natural scaling unit.
+\item We prove that for every $n$ the $n$th level in the Airy formula of McCoy and Wu is an upper bound for the $n$th smallest particle mass to leading order in $u^{2/3}$, with the exact constant.
+\item In particular, the number of stable particles of the planar Ising field theory is not bounded: it tends to infinity in the ordered phase as the field tends to zero.
+\end{itemize}
+
+\subsection{Results}
+Consider the nearest-neighbor Ising model on $\Z^2$ with Boltzmann weight $\exp\big(\beta\sum_{\langle i,j\rangle}\sigma_i\sigma_j+h\sum_i\sigma_i\big)$, where $\beta>0$, $h\ge0$, and $\beta_c=\frac12\log(1+\sqrt2)$ is the critical coupling. Let $R\to\infty$ through the integers, and let
+\begin{equation}\label{brk:scale}
+ \beta=\beta_c+\frac1R,\qquad h=\frac u{R^{15/8}},\qquad u\ge0 .
+\end{equation}
+So the temperature is below the critical one. For $u=0$ we take the infinite-volume plus state; for $u>0$ the infinite-volume state is unique, and we write $\langle\,\cdot\,\rangle_{R,u}$ for its expectation. For real smooth compactly supported tests $f$ on $\R^2$, the smeared fields
+\[
+ X_R(f)=R^{-15/8}\sum_{x\in\Z^2}f(x/R)\,\sigma_x
+\]
+converge for $u>0$ to a Euclidean field $X$ on $\R^2$, and this field determines a relativistic quantum field theory \cite[Theorem~8.1]{PartFour}. Let $\cH$ be its Hilbert space, $H$ the Hamiltonian, $P$ the momentum operator, $M$ the mass operator and $\Omega$ the vacuum. Let $\mathsf M_u=\lim_{R\to\infty}R^{1/8}\langle\sigma_0\rangle_{R,u}$ be the mean of $X$ (the limit exists for $u>0$ by \cite[Theorem~8.1]{PartFour}, and for $u=0$ by Proposition~\ref{zero:pair}). For $u=0$ we only need the mean $\mathsf M_0$ and the pair function, and Section~\ref{sec:zero} contains their limits. The theory with $\beta=\beta_c+\frac cR$, $c>0$, and field $u'R^{-15/8}$ is one of these theories in another unit of length: the dimensionless magnetic parameter in the ordered scaling regime is $u=u'c^{-15/8}$. For $h<0$ change the signs of all spins.
+
+For $x\ne0$ let $G_u(x)$ be the pair function of the field, $\Cov(X(f),X(g))=\int\!\!\int f(x)g(y)\,G_u(x-y)\,dx\,dy$. By the theorem of K\"all\'en and Lehmann there is a nonnegative measure $\rho_u$ on $[0,\infty)$ with $\rho_u(\{0\})=0$ and
+\begin{equation}\label{brk:KL}
+ G_u(x)=\int\frac1{2\pi}\,\mathsf K_0(s|x|)\,\rho_u(ds),\qquad\text{formally}\qquad\int e^{ik\cdot x}\,G_u(x)\,dx=\int\frac{\rho_u(ds)}{|k|^2+s^2}.
+\end{equation}
+Here $\mathsf K_0$ is the modified Bessel function. As shown in Section~\ref{sec:break}, $\rho_u$ has the same null sets as the spectral measure of $M$ in the centered field vector $X(f)\Omega-\langle\Omega,X(f)\Omega\rangle\Omega$ for any nonzero nonnegative test $f$ supported at positive times. An atom of weight $w$ at mass $s$ contributes $w/(|k|^2+s^2)$ to the two-point function; if $s$ is isolated in $\operatorname{supp}\rho_u$, this gives an isolated simple pole at $|k|^2=-s^2$. A nonzero continuous density on an interval gives a cut there.
+
+Without a field the pair function is explicitly known. Let $\mu$ be the lower edge of the two-wall continuum, and let $\kappa=\frac12\mu$ (the zero-field interface mass, i.e., the scaling limit of the inverse correlation length of the dual disordered model \cite{WMTB,PalmerTracy}). In our units $\mathsf M_0=(8\sqrt2)^{1/8}$, $\kappa=4$ and $\mu=8$ (Proposition~\ref{zero:pair}). On $[0,2\mu]$ the measure $\rho_0$ has the density
+\begin{equation}\label{brk:rho0}
+ \frac{2\,\mathsf M_0^2}\pi\ \frac{\sqrt{s^2-\mu^2}}{s^2}\quad\text{for }\mu\le s\le2\mu,\qquad\text{and}\quad0\quad\text{for }s<\mu .
+\end{equation}
+Thus the cut starts at $\mu$, and there is no zero-field pole in the mass interval $[0,2\mu]$.
+\begin{theorem}[Breakup of the cut]\label{thm:N1}
+Let $u>0$.
+\begin{enumerate}
+\item Let $m(u)$ be the bottom of the spectrum of $M$ on $\cH\ominus\C\Omega$. Then $m(u)>\mu$ strictly. On $[0,2\mu]$ the spectrum of $M$ on $\cH\ominus\C\Omega$ consists of finitely many eigenvalues, each with finitely many stable particles, and $\rho_u$ is a finite sum of point masses on $[0,2\mu]$ with $\rho_u([0,\mu])=0$. Each atom of $\rho_u$ in $(\mu,2\mu]$ is the mass of at least one stable particle with a nonzero vacuum-to-particle matrix element of the field.
+\item We have $m(u)\to\mu$ as $u\to0$.
+\item Let $\mu\le a<b\le2\mu$. The number of distinct atoms of $\rho_u$ in $(a,b)$ tends to infinity as $u\to0$, and $\sup_{s\in(a,b)}\rho_u(\{s\})$ tends to zero.
+\item Let $\mu\le a<b\le2\mu$. There are $c,u_0>0$, depending on $a$ and $b$, such that for $0<u\le u_0$ the measure $\rho_u$ has at least $c\log\frac1u$ distinct atoms in $(a,b)$, and there are at least $\frac cu$ stable particles with masses in $(a,b)$, counted with multiplicity.
+\item Let $-z_n$ be the $n$th zero of the Airy function ($0<z_1<z_2<\dots$). For every $n\ge1$, for sufficiently small $u$ (depending on $n$) let $m_n(u)$ be the $n$th smallest mass of a particle, counted with multiplicity; then
+\[
+ \limsup_{u\to0}\ u^{-2/3}\,\big(m_n(u)-\mu\big)\le z_n\,\frac{(2\mathsf M_0)^{2/3}}{\kappa^{1/3}} .
+\]
+\end{enumerate}
+\end{theorem}
+A \emph{particle} is an irreducible summand of the representation of the connected Poincar\'e group on an eigenspace of $M$ for a positive mass. We also call it a stable particle. We have $\rho_u\to\rho_0$ vaguely on $[\mu,\infty)$ (Lemma~\ref{brk:vague}), so the many small poles together approximate the cut. One expects about $\frac1u$ atoms of $\rho_u$ in $(a,b)$. The second bound in (iv) achieves the order $\frac1u$, but it counts all stable particles rather than field-visible atoms; we do not show that the field creates each of them from the vacuum. The numbers in (v) are the leading-order shifts in the McCoy--Wu formula \eqref{brk:airy}, and one expects equality in (v).
+\begin{corollary}\label{cor:N}
+For every $N$ there is $u_N>0$ such that for $0<u<u_N$ the scaling limit of the Ising model with \eqref{brk:scale} has more than $N$ distinct masses in $(\mu,2\mu)$, each belonging to a stable particle with a nonzero vacuum-to-particle matrix element of the field. All of them are strictly below the two-particle threshold $2m(u)$.
+\end{corollary}
+\begin{proof}
+We have $2m(u)>2\mu$ by (i). Apply (iii) with $a=\mu$ and $b=2\mu$.
+\end{proof}
+
+\subsection{What was known}
+McCoy and Wu computed the first terms of an expansion in the field and summed the most singular ones \cite{McCoyWu}. They predicted that the cut breaks up into a sequence of poles, and that for a weak field and fixed $n$ the leading positions are
+\begin{equation}\label{brk:airy}
+ \mu+z_n\,\frac{(2\mathsf M_0u)^{2/3}}{\kappa^{1/3}},\qquad n=1,2,\dots,
+\end{equation}
+where $-z_n$ are the zeros of the Airy function. The physical picture behind it is simple. Between two domain walls the spins have the opposite sign. In a magnetic field this costs an energy proportional to the distance between the walls, so they attract each other with the constant force $2\mathsf M_0u$, like two quarks joined by a string, and relative motion in a linear potential has discrete levels. This is a prototypical model of confinement. It was studied extensively by semiclassical and form-factor expansions, numerical methods, and experiments on magnetic chains; see Fonseca and Zamolodchikov \cite{FonsecaZamolodchikov} and Rutkevich \cite{Rutkevich}. We know of no earlier rigorous proof of the spectral breakup or particle-counting bounds.
+
+On the rigorous side, the scaling limit of the planar Ising model with a magnetic field at the critical temperature was constructed by Camia, Garban and Newman \cite{CGN}. At the critical temperature, for every nonzero magnetic perturbation, Jiang and Klausen proved that the mass spectral measure of the magnetization field has only isolated atoms below twice the bottom of its support \cite{JK}. In \cite{PartFour} we proved asymptotic completeness and the corresponding isolation of masses below $2m(u)$, each with finitely many irreducible particle representations, throughout the near-critical thermal scaling regime with a nonzero magnetic perturbation. Neither result says how many particles exist, or whether there is more than one.
+
+For a fixed temperature below the critical one, domain walls in a weak field have been studied probabilistically. The interface between a layer of the unstable phase along the side of a box and the bulk phase fluctuates on the scale $h^{-1/3}$ and, after scaling, converges to a Ferrari--Spohn diffusion built from the Airy function \cite{IOSV}, realizing the confinement picture of \eqref{brk:airy} on the lattice in a different limit.
+
+\subsection{The idea}
+If the field is increased, the covariances between distant spins decrease, by the inequality of Griffiths, Hurst and Sherman. Thus no spectrum can appear below $\mu$. On the other hand, for a weak field the pair function stays close to the zero-field one \emph{uniformly} at all distances. This follows from two inequalities at once: the covariance decreases with the field, while the uncentered two-point function increases. Hence the covariance changes by at most the change of the square of the magnetization, and the magnetization changes by at most $h$ times the zero-field plus-phase susceptibility, again by the inequality of Griffiths, Hurst and Sherman. The main zero-field input is that this susceptibility has the scaling size $O(R^{7/4})$, uniformly in the lattice spacing, which we derive from the exact diagonal Toeplitz determinant.
+
+Consequently $\rho_u\to\rho_0$ vaguely on $[\mu,\infty)$, where $\rho_0$ has a positive density on $(\mu,2\mu)$. Since for $u>0$ the mass spectrum below $2m(u)$ consists of isolated masses, each carrying finitely many irreducible particle representations, a continuous density can be approximated by point masses only if their number tends to infinity. The logarithmic rate for field-visible atoms in (iv) comes from a polynomial in $e^{-s}$ that vanishes at every atom $s$ of $\rho_u$ in $(a,b)$: its integral is tiny against $\rho_u$ and much larger against $\rho_0$ unless the degree is at least of order $\log\frac1u$.
+
+For the $\frac cu$ particle bound in (iv) and the Airy upper bounds in (v) we construct trial states by flipping the spins of an interval of length $r$ at time zero, creating two domain walls. Over a time $T$, the spins between the walls have the wrong sign on an area of about $Tr$, so the field contributes the factor $e^{-2\mathsf M_0uTr}$, producing the linear potential of \eqref{brk:airy}. Since the spectrum below $2\mu$ is discrete, low-energy trial subspaces produce lower bounds on the number of particles via the min--max principle. The needed expectations of flipped bonds reduce at zero field, by Kramers--Wannier duality, to correlations of the dual disordered model, and inequalities of Ginibre, Lebowitz and Newman control them in a magnetic field.
+
+\subsection{What is not proved here}
+We do not prove the lower bound matching \eqref{brk:airy}: we have no lower bound of order $u^{2/3}$ for $m(u)-\mu$, and the individual positions, residues, and dynamical identification of the particles as bound pairs of walls remain open. While (i) shows that only finitely many masses lie in $[\mu,2\mu]$ for each fixed $u>0$, we do not know whether the total number of stable particles below $2m(u)$ is finite; they may still accumulate at $2m(u)>2\mu$. Above $2m(u)$ we do not exclude that part of the cut persists for $u>0$.
+
+
+\section{The ordered phase without a field}\label{sec:zero}
+In this section $h=0$, and $\langle\,\cdot\,\rangle_{R,0}$ is the state with plus spins at the boundary for the coupling $\beta=\beta_c+\frac1R$. We collect what we need about its pair function. All of it is known in principle \cite{WMTB,PalmerTracy}; for earlier Fredholm determinant and form-factor representations of the ordered diagonal correlation, see Lyberg and McCoy \cite{LybergMcCoy} and Witte and Forrester \cite[equation~(3.1) and Proposition~3.1]{WitteForrester}. We give a short proof that starts from an exact formula for two spins on a diagonal of the lattice.
+\begin{proposition}\label{zero:pair}
+Let $m_{R,0}=\langle\sigma_0\rangle_{R,0}$. Then $R^{1/8}m_{R,0}\to\mathsf M_0=(8\sqrt2)^{1/8}$ for $R\to\infty$. For $x\in\R^2\setminus\{0\}$, and sites $x_R$ with $x_R/R\to x$,
+\[
+ R^{1/4}\Cov_{R,0}(\sigma_0,\sigma_{x_R})\ \to\ G_0(x),
+\]
+where $G_0$ depends on $|x|$ only and has the form \eqref{brk:KL} with a measure $\rho_0\ge0$ on $[\mu,\infty)$, $\mu=8$. On $[\mu,2\mu]$ this measure has the density \eqref{brk:rho0}. Moreover
+\begin{equation}\label{zero:bound}
+ R^{1/4}\Cov_{R,0}(\sigma_0,\sigma_y)\le C\,\Big(\frac R{|y|}\Big)^{1/4}e^{-c|y|/R}\qquad(y\ne0),\qquad\qquad G_0(x)\le C\,e^{-\mu|x|}\qquad(|x|\ge1).
+\end{equation}
+\end{proposition}
+So $\int G_0(x)\,dx<\infty$. This number is the susceptibility of the plus phase in our units.
+\begin{proposition}[No jump at zero field]\label{zero:jump}
+For $u\ge0$ we have $\displaystyle0\le\mathsf M_u-\mathsf M_0\le u\int_{\R^2}G_0(x)\,dx$.
+\end{proposition}
+\begin{proof}
+Let $\Lambda$ be a finite square about the origin with plus spins outside. By Griffiths' inequalities for nonnegative site fields (obtained from the zero-field inequalities \cite{Griffiths} by introducing a ghost spin coupled to each site $i$ with coupling $h_i\ge0$, or directly \cite{GriffithsII}) and the inequality of Griffiths, Hurst and Sherman \cite{GHS}, the mean of $\sigma_0$ in $\Lambda$ increases with $h\ge0$, and its derivative, the sum of the covariances of $\sigma_0$ with all $\sigma_y$, $y\in\Lambda$, decreases. Plus spins outside of a smaller square are a limit of large fields $\ge0$. So the covariances for $h=0$ increase with $\Lambda$, and they are at most the ones in the plus state. Hence the mean of $\sigma_0$ in $\Lambda$ increases by at most $h\sum_y\Cov_{R,0}(\sigma_0,\sigma_y)$, if we switch on the field $h=u\,R^{-15/8}$. Let $\Lambda$ increase to $\Z^2$, multiply by $R^{1/8}$, and let $R\to\infty$. This gives
+\[
+ 0\le\mathsf M_u-\mathsf M_0\le u\,\lim_{R\to\infty}R^{-2}\sum_{y}R^{1/4}\Cov_{R,0}(\sigma_0,\sigma_y)=u\int G_0(x)\,dx,
+\]
+by Proposition~\ref{zero:pair}, since the first bound in \eqref{zero:bound} is a majorant (the term $y=0$ is at most $R^{-7/4}$).
+\end{proof}
+
+\subsection{Two spins on a diagonal}
+Let $k_{\rm lat}=(\sinh2\beta)^{-2}<1$, and let $\gamma_N=\Cov_{R,0}(\sigma_{(0,0)},\sigma_{(N,N)})$ for $N\ge1$.
+\begin{lemma}\label{zero:diag}
+We have $m_{R,0}^2=(1-k_{\rm lat}^2)^{1/4}$, and there are numbers $e_1(N),e_2(N),\ldots\ge0$ with
+\begin{equation}\label{zero:sum}
+ \gamma_N=m_{R,0}^2\sum_{j\ge1}e_j(N),\qquad e_j(N)\le\frac{e_1(N)^j}{j!} .
+\end{equation}
+With $\mathsf q(z)=(1-k_{\rm lat}z)\big(\frac{k_{\rm lat}}z-1\big)$ for $0<z<k_{\rm lat}$
+\[
+ e_1(N)=\frac1{\pi^2}\int_0^{k_{\rm lat}}\!\!\int_0^{k_{\rm lat}}\Big(\frac{\mathsf q(z)}{\mathsf q(z')}\Big)^{1/2}\frac{(zz')^N}{(1-zz')^2}\,dz\,dz' .
+\]
+\end{lemma}
+\begin{proof}
+All translation invariant states without a field have the same pair function. For two spins on a diagonal it is a Toeplitz determinant \cite{McCoyWuBook,DIK}:
+\[
+ \langle\sigma_{(0,0)}\sigma_{(N,N)}\rangle_{R,0}=\det\big(\phi_{i-j}\big)_{0\le i,j<N},\qquad\phi(z)=\Big(\frac{1-k_{\rm lat}/z}{1-k_{\rm lat}z}\Big)^{1/2}=\sum_{n\in\Z}\phi_nz^n\quad(|z|=1).
+\]
+We use the formula of Geronimo and Case and of Borodin and Okounkov \cite{GeronimoCase,BorodinOkounkov} (see also \cite{WitteForrester}). We have $\phi=\phi_+\phi_-$ with $\phi_+=(1-k_{\rm lat}z)^{-1/2}$ and $\phi_-=(1-k_{\rm lat}/z)^{1/2}$, and $\log\phi$ has the coefficients $\pm\frac{k_{\rm lat}^n}{2n}$ at $z^{\pm n}$, $n\ge1$, and no constant term. The formula says that
+\[
+\begin{aligned}
+ \det(\phi_{i-j})_{0\le i,j<N}&=\exp\Big(-\sum_{n\ge1}n\,\frac{k_{\rm lat}^{2n}}{4n^2}\Big)\,\det(1-K_N)=(1-k_{\rm lat}^2)^{1/4}\det(1-K_N),\\
+ K_N(i,j)&=\sum_{l\ge1}b_{i+l}\,c_{j+l},
+\end{aligned}
+\]
+where $i,j\in\{N,N+1,\dots\}$, and $b_n$ and $c_n$ are the coefficients of $\phi_-/\phi_+=f$ and of $\phi_+/\phi_-=\frac1f$, with $f(z)=\big((1-k_{\rm lat}z)(1-k_{\rm lat}/z)\big)^{1/2}$. (The formula has $c_{-j-l}$. But $f(z)=f(1/z)$.) By the same symmetry $b_n=\frac1{2\pi i}\oint f(z)\,z^{n-1}dz$ over the unit circle. In the unit disc $f$ is analytic outside of the interval $[0,k_{\rm lat}]$. We contract the contour to this interval. At $z\pm i0$ the function $f$ has the values $\pm i\,\mathsf q(z)^{1/2}$. So for $n\ge1$
+\begin{equation}\label{zero:bc}
+ b_n=-\frac1\pi\int_0^{k_{\rm lat}}\mathsf q(z)^{1/2}z^{n-1}dz,\qquad c_n=\frac1\pi\int_0^{k_{\rm lat}}\mathsf q(z)^{-1/2}z^{n-1}dz .
+\end{equation}
+Hence $-K_N=BC$ with the matrices $B=(|b_{N-1+i+j}|)$ and $C=(c_{N-1+i+j})$, $i,j\ge1$. By \eqref{zero:bc} both of them are integrals of multiples $\ge0$ of the matrices $(z^{i+j})$. So they are positive operators, and since their entries decay exponentially, they are of trace class. The eigenvalues of $BC$ are those of $C^{1/2}BC^{1/2}$, so they are nonnegative, and
+\[
+ \det(1-K_N)=\det(1+BC)=1+\sum_{j\ge1}e_j(N),
+\]
+where $e_j(N)$ is the $j$th elementary symmetric function of these eigenvalues. This gives the bound for $e_j(N)$. The number $e_1(N)$ is the trace of $BC$, that is, $\sum_{i,l\ge1}|b_{N-1+i+l}|\,c_{N-1+i+l}=\sum_{n>N}(n-N)\,|b_n|\,c_n$. Insert \eqref{zero:bc} and use $\sum_{n>N}(n-N)w^{n-1}=w^N(1-w)^{-2}$. For $N\to\infty$ we have $e_1(N)\to0$, so $\langle\sigma_{(0,0)}\sigma_{(N,N)}\rangle_{R,0}\to(1-k_{\rm lat}^2)^{1/4}$. In the plus state the covariances tend to zero. So this limit is $m_{R,0}^2$.
+\end{proof}
+For $\kappa,r>0$ let
+\begin{equation}\label{zero:E}
+ \mathsf E(\kappa,r)=\frac1{2\pi^2}\int_0^\infty\!\!\int_0^\infty\frac{\sinh^2\theta_1+\sinh^2\theta_2}{(\cosh\theta_1+\cosh\theta_2)^2}\,e^{-\kappa r(\cosh\theta_1+\cosh\theta_2)}\,d\theta_1\,d\theta_2 .
+\end{equation}
+\begin{lemma}\label{zero:scale}
+Let $a_R=\frac{\sqrt2}R$ and $\kappa_R=\frac1{a_R}\log\frac1{k_{\rm lat}}$. Then $\kappa_R\to4$ for $R\to\infty$, and
+\[
+ e_1(N)\le\mathsf E\big(\kappa_R,(N-\tfrac12)a_R\big)\quad(N\ge1),\qquad e_1(N)\to\mathsf E(4,r)\quad\text{for }Na_R\to r>0 .
+\]
+\end{lemma}
+\begin{proof}
+At $\beta_c$ we have $\sinh2\beta_c=1$, and the derivative of $\log\sinh2\beta$ is $2\coth2\beta_c=2\sqrt2$. So $\log\frac1{k_{\rm lat}}=2\log\sinh2\beta=\frac{4\sqrt2}R+O(R^{-2})$, and $\kappa_R\to4$. Put $z=e^{-a_Rs}$ and $z'=e^{-a_Rs'}$ with $s,s'>\kappa_R$. Then $\mathsf q(z)=a_R^2q_{a_R}(s)$ with
+\[
+ a_R^2q_{a_R}(s)=\big(1-e^{-a_R(s+\kappa_R)}\big)\big(e^{a_R(s-\kappa_R)}-1\big),\qquad(s^2-\kappa_R^2)\,e^{-a_R(s+\kappa_R)}\le q_{a_R}(s)\le(s^2-\kappa_R^2)\,e^{a_R(s-\kappa_R)},
+\]
+since $we^{-w}\le1-e^{-w}\le w$ and $w\le e^w-1\le we^w$ for $w\ge0$. We get
+\[
+ e_1(N)=\frac1{\pi^2}\int_{\kappa_R}^\infty\!\!\int_{\kappa_R}^\infty\Big(\frac{q_{a_R}(s)}{q_{a_R}(s')}\Big)^{1/2}\,\frac{(a_R/2)^2}{\sinh^2\big(\frac{a_R}2(s+s')\big)}\,e^{-Na_R(s+s')}\,ds\,ds' .
+\]
+The square root is at most $\big(\frac{s^2-\kappa_R^2}{s'^2-\kappa_R^2}\big)^{1/2}e^{a_R(s+s')/2}$, and the next factor is at most $(s+s')^{-2}$. So $e_1(N)$ is at most
+\[
+ \frac1{\pi^2}\int_{\kappa_R}^\infty\!\!\int_{\kappa_R}^\infty\Big(\frac{s^2-\kappa_R^2}{s'^2-\kappa_R^2}\Big)^{1/2}\frac{e^{-(N-\frac12)a_R(s+s')}}{(s+s')^2}\,ds\,ds' .
+\]
+With $s=\kappa_R\cosh\theta_1$ and $s'=\kappa_R\cosh\theta_2$, and after a symmetrization in $\theta_1$ and $\theta_2$, this is $\mathsf E(\kappa_R,(N-\frac12)a_R)$. For $R\to\infty$ and $Na_R\to r$ the integrands converge, and these bounds are a majorant. So the limit is the same integral with $\kappa=4$ and $r$ in place of $(N-\frac12)a_R$.
+\end{proof}
+The function $\mathsf E$ contains the states of two walls.
+\begin{lemma}\label{zero:twowalls}
+For $\mu=2\kappa$ we have
+\[
+ \mathsf E(\kappa,r)=\int_\mu^\infty\frac1{2\pi}\,\mathsf K_0(sr)\,\frac2\pi\,\frac{\sqrt{s^2-\mu^2}}{s^2}\,ds,\qquad\text{and}\qquad\mathsf E(\kappa,r)\le C_\kappa\,r^{-2}e^{-\mu r}\quad(r\ge\tfrac12).
+\]
+\end{lemma}
+\begin{proof}
+We have $\tanh\frac{\theta_1\pm\theta_2}2=\frac{\sinh\theta_1\pm\sinh\theta_2}{\cosh\theta_1+\cosh\theta_2}$. So the fraction in \eqref{zero:E} is $\frac12\big(\tanh^2\frac{\theta_1+\theta_2}2+\tanh^2\frac{\theta_1-\theta_2}2\big)$. By the symmetries $\theta_i\mapsto-\theta_i$ of the exponential
+\[
+ \mathsf E(\kappa,r)=\frac1{8\pi^2}\int_{\R^2}\tanh^2\Big(\frac{\theta_1-\theta_2}2\Big)\,e^{-\kappa r(\cosh\theta_1+\cosh\theta_2)}\,d\theta_1\,d\theta_2 .
+\]
+Put $\theta_1=\vartheta+\alpha$ and $\theta_2=\vartheta-\alpha$. Then $\cosh\theta_1+\cosh\theta_2=2\cosh\alpha\cosh\vartheta$ and $d\theta_1d\theta_2=2\,d\alpha\,d\vartheta$. Since $\int_\R e^{-w\cosh\vartheta}d\vartheta=2\mathsf K_0(w)$, we get $\mathsf E(\kappa,r)=\frac1{\pi^2}\int_0^\infty\tanh^2\alpha\ \mathsf K_0(\mu r\cosh\alpha)\,d\alpha$. Now substitute $s=\mu\cosh\alpha$. The bound follows from $\mathsf K_0(w)\le Cw^{-1/2}e^{-w}$ for $w\ge\frac12\mu$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{zero:pair}}
+\emph{1. The magnetization.} By Lemma~\ref{zero:diag} $m_{R,0}=(1-k_{\rm lat}^2)^{1/8}$, and $1-k_{\rm lat}^2=\frac{8\sqrt2}R+O(R^{-2})$ by the expansion in the proof of Lemma~\ref{zero:scale}.
+
+\emph{2. A bound for all pairs of sites.} By symmetry let $y=(y_1,y_2)$ with $y_1,y_2\ge0$. Let $N=\lfloor\frac{y_1+y_2}2\rfloor$. We reflect at the line of the sites with $x_1+x_2=N$, that is, $(x_1,x_2)\mapsto(N-x_2,N-x_1)$. Given the spins on this line the spins on its two sides are independent, and their laws are images of each other. (Take first squares about a point of the line with plus spins outside.) So the inequality of Cauchy and Schwarz for the conditional means given these spins shows that $\Cov_{R,0}(\sigma_0,\sigma_y)$ is at most the geometric mean of the covariances of $\sigma_0$ and of $\sigma_y$ with their mirror images. The image of $0$ is $(N,N)$, and the difference of $y$ and its image is $(y_1+y_2-N)(1,1)$. By \eqref{zero:sum} and the formula for $e_1$, and since the matrices $B$ and $C$ decrease as positive operators if $N$ increases, $\gamma_N$ does not increase with $N$. Hence
+\begin{equation}\label{zero:all}
+ \Cov_{R,0}(\sigma_0,\sigma_y)\le\gamma_N\le m_{R,0}^2\big(e^{e_1(N)}-1\big),\qquad N=\Big\lfloor\frac{|y_1|+|y_2|}2\Big\rfloor\ge1 .
+\end{equation}
+For $|y|\ge R$ we have $(N-\frac12)a_R\ge\frac{|y|}{2R}$ for large $R$, and Lemmas~\ref{zero:scale} and~\ref{zero:twowalls} give the first bound in \eqref{zero:bound}. For $0<|y|\le R$ the covariance is at most $\langle\sigma_0\sigma_y\rangle_{R,0}\le C|y|^{-1/4}$ by \cite[(7.2)]{PartFour}.
+
+\emph{3. The limit.} The numbers $R^{1/4}\langle\sigma_0\sigma_{x_R}\rangle_{R,0}$ converge to a function of $|x|$. This is contained in \cite[Theorem~1.1]{CIM}. In the notation of \cite{CIM} the rhombic mesh corresponding to spin spacing $\frac1R$ is $\delta=\frac1{\sqrt2\,R}$, and the square-lattice coupling for a fixed signed mass parameter $m'$ is $\beta_c-\frac{m'}{2R}+O(R^{-2})$ (on lattices that may be rotated). Thus for every $\epsilon>0$ and large $R$, our coupling $\beta=\beta_c+\frac1R$ lies between those for $m'=-2-\epsilon$ and $m'=-2+\epsilon$. By Griffiths' inequality the pair function lies between theirs, and the limits are continuous in the mass parameter (this is explained for $\beta<\beta_c$ in \cite[Section~5]{PartFour}, and it is the same here). So $R^{1/4}\Cov_{R,0}(\sigma_0,\sigma_{x_R})$ converges to a function $G_0(|x|)$ too. We may compute it on the diagonal. The Euclidean distance of $0$ and $(N,N)$ is $\sqrt2N$ lattice steps, that is, $Na_R$ in our units. So by \eqref{zero:sum} and Lemma~\ref{zero:scale}, with $\mathsf E(r)=\mathsf E(4,r)$ and $\mu=8$,
+\begin{equation}\label{zero:two}
+ 0\le G_0(r)-\mathsf M_0^2\,\mathsf E(r)\le\mathsf M_0^2\,\mathsf E(r)^2e^{\mathsf E(r)}\le C\,r^{-4}e^{-2\mu r}\qquad(r\ge1),
+\end{equation}
+where we used $\sum_{j\ge2}\frac{w^j}{j!}\le w^2e^w$ and Lemma~\ref{zero:twowalls}. This gives the second bound in \eqref{zero:bound}.
+
+\emph{4. The spectral measure.} For $t>0$ let $\mathsf k(t)=\int_\R G_0\big((t^2+y^2)^{1/2}\big)dy$. Since $G_0(r)$ is a nonincreasing function of $r$ (as a limit of the $\gamma_N$), it is continuous almost everywhere, and by \eqref{zero:bound} and dominated convergence $\mathsf k(t)$ is continuous on $(0,\infty)$ and equals the limit of $R^{-3/4}\sum_{y\in\Z}\Cov_{R,0}(\sigma_0,\sigma_{(n,y)})$ as $R\to\infty$ with $\frac nR\to t$. Let $T$ be the normalized transfer contraction ($0\le T\le1$) on $L^2$ of a row in the plus state, and for $L\ge1$ put $V_L=L^{-1/2}\sum_{y=1}^L(\sigma_{(0,y)}-m_{R,0})$. By translation invariance along the row,
+\[
+ \langle V_L,T^nV_L\rangle=\sum_{|y|<L}\Big(1-\frac{|y|}L\Big)\Cov_{R,0}(\sigma_0,\sigma_{(n,y)}).
+\]
+For integers $n,d\ge1$ and $j\ge0$, positivity of $T^n(1-T^d)^j$ gives
+\[
+ \sum_{i=0}^j(-1)^i\binom ji\,\langle V_L,T^{n+id}V_L\rangle=\langle V_L,T^n(1-T^d)^jV_L\rangle\ge0 .
+\]
+Let first $L\to\infty$ using the summability from the first bound in \eqref{zero:bound}; then multiply by $R^{-3/4}$ and let $R\to\infty$ with $\frac nR\to t$ and $\frac dR\to\epsilon>0$. This gives $\sum_{i=0}^j(-1)^i\binom ji\,\mathsf k(t+i\epsilon)\ge0$ for all $j\ge0$, $t>0$ and $\epsilon>0$. By Bernstein's theorem $\mathsf k(t)=\int e^{-ts}\lambda(ds)$ with a measure $\lambda\ge0$ on $[0,\infty)$. By \eqref{zero:bound} $\mathsf k(t)\le Ct^{1/2}e^{-\mu t}$ for $t\ge1$, so $\lambda$ lives on $[\mu,\infty)$. Let $\rho_0(ds)=2s\,\lambda(ds)$. Since $\int_\R\mathsf K_0\big(s(t^2+y^2)^{1/2}\big)dy=\pi s^{-1}e^{-ts}$, the function $\int\frac1{2\pi}\mathsf K_0(s|x|)\rho_0(ds)$ has the same integrals over all lines as $G_0$. Both functions depend on $|x|$ only and are integrable. The integrals over all lines determine the Fourier transform. So the two functions are equal, first almost everywhere, and then everywhere outside of zero: the first one is continuous there, and $G_0(r)$ is a monotone function of $r$, as a limit of the $\gamma_N$. This is \eqref{brk:KL}.
+
+\emph{5. The density.} Let $\rho'$ be the measure on $[\mu,\infty)$ with the density in \eqref{brk:rho0} at \emph{all} $s\ge\mu$. By Lemma~\ref{zero:twowalls} and \eqref{zero:two} the signed measure $\rho_0-\rho'$ satisfies
+\begin{equation}\label{zero:diff}
+ 0\le\int\frac1{2\pi}\,\mathsf K_0(sr)\,(\rho_0-\rho')(ds)\le C\,r^{-4}e^{-2\mu r}\qquad(r\ge1) .
+\end{equation}
+We integrate over the line at the distance $t\ge1$ from the origin. So $\ell(t)=\int e^{-ts}\frac{(\rho_0-\rho')(ds)}{2s}$ satisfies $0\le\ell(t)\le C\,e^{-2\mu t}$ for $t\ge1$. Hence $\int_1^\infty e^{\zeta t}\ell(t)\,dt$ is an analytic function of $\zeta$ for $\operatorname{Re}\zeta<2\mu$. For $\operatorname{Re}\zeta<\mu$ it is $e^\zeta\int\frac1{s-\zeta}\,e^{-s}\frac{(\rho_0-\rho')(ds)}{2s}$, and this function of $\zeta$ is analytic outside of $[\mu,\infty)$. So the two functions agree for all $\zeta\notin\R$ with $\operatorname{Re}\zeta<2\mu$. There is no jump at the real axis to the left of $2\mu$. By the inversion formula of Stieltjes $\rho_0-\rho'$ vanishes on $[\mu,2\mu)$. Finally multiply \eqref{zero:diff} by $r^{1/2}e^{2\mu r}$ and let $r\to\infty$. The integral is now over $s\ge2\mu$, and $r^{1/2}e^{2\mu r}\mathsf K_0(sr)$ is bounded by $C\,\mathsf K_0(s)\,e^{s}e^{-(s-2\mu)r}$ and tends to zero for $s>2\mu$, and to a positive number for $s=2\mu$. So $\rho_0-\rho'$ has no point mass at $2\mu$ either. \qed
+
+
+\section{Proof of Theorem~\ref{thm:N1}}\label{sec:break}
+Let $\langle\,\cdot\,\rangle_{R,u}$ be the mean values for \eqref{brk:scale}, in the unique state for $u>0$ and in the plus state for $u=0$, and let $m_{R,u}=\langle\sigma_0\rangle_{R,u}$, so $\mathsf M_u=\lim_{R\to\infty}R^{1/8}m_{R,u}$.
+
+\subsection{Two inequalities}
+\begin{lemma}\label{brk:two}
+For all $u\ge0$ and all sites $x,y$
+\[
+ 0\ \le\ \Cov_{R,0}(\sigma_x,\sigma_y)-\Cov_{R,u}(\sigma_x,\sigma_y)\ \le\ m_{R,u}^2-m_{R,0}^2 .
+\]
+\end{lemma}
+\begin{proof}
+All our states are limits of the models in finite squares with plus spins outside, since for $h>0$ there is only one state. Plus spins outside are limits of large fields $\ge0$. So in the squares the covariance of two spins decreases with $h\ge0$, by the inequality of Griffiths, Hurst and Sherman \cite{GHS}, and the mean of $\sigma_x\sigma_y$ increases with $h\ge0$ by Griffiths' inequalities with nonnegative site fields (obtained from the zero-field inequalities \cite{Griffiths} by introducing a ghost spin coupled to site $i$ with coupling $h_i\ge0$, or directly \cite{GriffithsII}). This passes to the limit. The first statement is the first inequality. With $\langle\sigma_x\sigma_y\rangle=\Cov(\sigma_x,\sigma_y)+m^2$ the second one says that $\Cov_{R,0}+m_{R,0}^2\le\Cov_{R,u}+m_{R,u}^2$.
+\end{proof}
+The difference is small for \emph{all} distances at once, although both covariances tend to zero for large distances.
+\begin{corollary}\label{brk:close}
+For $u\ge0$ and $x\ne0$
+\[
+ 0\le G_0(x)-G_u(x)\le\mathsf M_u^2-\mathsf M_0^2,\qquad\text{and}\qquad\lim_{u\to0}\ \sup_{x\ne0}\big|G_u(x)-G_0(x)\big|=0 .
+\]
+\end{corollary}
+\begin{proof}
+Multiply the inequalities of the lemma by $R^{1/4}$ and by $R^{-4}f(x/R)g(y/R)$ for two smooth nonnegative tests $f,g$ with disjoint compact supports, and sum over $x,y\in\Z^2$. The covariances of the smeared fields converge. So $\int\!\!\int f(x)g(y)\,(G_0-G_u)(x-y)\,dx\,dy$ is between zero and $(\mathsf M_u^2-\mathsf M_0^2)\int f\int g$. By \eqref{brk:KL} the functions $G_u$ are continuous outside of zero. This gives the first claim. The second one follows from Proposition~\ref{zero:jump}.
+\end{proof}
+
+\subsection{The mass gap}
+By Proposition~\ref{zero:pair} $G_0(x)\le Ce^{-\mu|x|}$ for $|x|\ge1$. So $G_u(x)\le Ce^{-\mu|x|}$ for all $u\ge0$. Since $\mathsf K_0(r)\ge c\,r^{-1/2}e^{-r}$ for $r\ge1$, \eqref{brk:KL} shows that $\rho_u$ vanishes on $[0,\mu)$. This holds for all other states too:
+\begin{lemma}\label{brk:gap}
+For $u>0$ the spectrum of $H$ and of $M$ on $\cH\ominus\C\Omega$ is contained in $[\mu,\infty)$.
+\end{lemma}
+\begin{proof}
+Let $\Psi$ be a bounded real function with bounded first derivatives, and let $\mathsf A=\Psi(X(\psi_1),\dots,X(\psi_n))$ for smooth compactly supported tests $\psi_i$ at positive times. Since $\Var X(f)\le C\|f\|_2^2$ by \cite[Theorem~8.1]{PartFour}, the smeared field $X$ extends continuously to compactly supported $L^2$ tests, so $\mathsf B=L\sum_iX(|\psi_i|)$ is well-defined; choosing $L$ at least the supremum of $|\partial_i\Psi|$ makes $\mathsf B\pm\mathsf A$ increasing functions of the field. Let $\mathsf A_t$ and $\mathsf B_t$ be the translates by the time $t$, and $\theta$ the reflection of the time. Increasing functions have nonnegative covariances \cite{FKG} (passing from the lattice to the continuum by moment convergence \cite[Theorem~8.1]{PartFour}). From $\Cov(\theta(\mathsf B+\mathsf A),\mathsf B_t-\mathsf A_t)\ge0$ and $\Cov(\theta(\mathsf B-\mathsf A),\mathsf B_t+\mathsf A_t)\ge0$ we get $\Cov(\theta\mathsf A,\mathsf A_t)\le\Cov(\theta\mathsf B,\mathsf B_t)$. By the bound for $G_u$ the right side is at most $C_{\mathsf A}\,e^{-\mu t}$ for $t\ge1$. The left side is $\langle\mathsf A\Omega,e^{-tH}\mathsf A\Omega\rangle-|\langle\Omega,\mathsf A\Omega\rangle|^2$. So the spectral measure of $H$ in the vector $\mathsf A\Omega-\langle\Omega,\mathsf A\Omega\rangle\Omega$ vanishes on $[0,\mu)$. These vectors span a dense subspace of $\cH\ominus\C\Omega$. This is the claim for $H$. The energy of a state with the mass $M$ and the momentum $P$ is $(M^2+P^2)^{1/2}$, and by the invariance under boosts the spectrum of $M$ is contained in $[\mu,\infty)$ too.
+\end{proof}
+
+\subsection{The measures converge}
+\begin{lemma}\label{brk:vague}
+For $u\to0$ the measures $\rho_u$ converge to $\rho_0$ vaguely on $[\mu,\infty)$, that is, $\int f\,d\rho_u\to\int f\,d\rho_0$ for all continuous functions $f$ on $[\mu,\infty)$ with compact support.
+\end{lemma}
+\begin{proof}
+The measures $\lambda_u(ds)=\mathsf K_0(s)\,\rho_u(ds)$ on $[\mu,\infty)$ have the total mass $2\pi\,G_u(e)\le2\pi\,G_0(e)$ for a unit vector $e$. So every sequence $u_j\to0$ has a subsequence for which they converge vaguely on $[\mu,\infty)$, to a finite measure $\lambda$ say. We have to show that $\lambda=\lambda_0$. For $r>1$ the function $s\mapsto\mathsf K_0(rs)/\mathsf K_0(s)$ is continuous on $[\mu,\infty)$ and tends to zero at infinity. So Corollary~\ref{brk:close} gives
+\[
+ \int\frac{\mathsf K_0(rs)}{\mathsf K_0(s)}\,\lambda(ds)=\lim_j2\pi\,G_{u_j}(re)=2\pi\,G_0(re)=\int\frac{\mathsf K_0(rs)}{\mathsf K_0(s)}\,\lambda_0(ds)\qquad(r>1).
+\]
+Let $\rho=\mathsf K_0^{-1}\lambda$. So $\int\mathsf K_0(rs)\,\rho(ds)=\int\mathsf K_0(rs)\,\rho_0(ds)$ for $r>1$. We put $r=(t^2+y^2)^{1/2}$ with $t>1$ and integrate over $y\in\R$. Since $\int_\R\mathsf K_0\big(s\sqrt{t^2+y^2}\big)\,dy=\pi s^{-1}e^{-ts}$, the measures $s^{-1}\rho(ds)$ and $s^{-1}\rho_0(ds)$ have the same Laplace transform for $t>1$, and it is finite. Hence $\rho=\rho_0$.
+\end{proof}
+
+\subsection{The end of the proof}
+\begin{proof}[Proof of Theorem~\ref{thm:N1}]
+(i) Let $u>0$, and let $m=m(u)$ be the bottom of the spectrum of $M$ on $\cH\ominus\C\Omega$. By \cite[Theorem~1.1]{PartFour} $m$ is the mass of a particle, and below $2m$ the spectrum of $M$ on $\cH\ominus\C\Omega$ consists of isolated masses, each with finitely many particles. By Lemma~\ref{brk:gap} $m\ge\mu$, so this holds on $[0,2\mu)$.
+
+For a real smooth compactly supported test $f$ at positive times, let $v_f=X(f)\Omega-\langle\Omega,X(f)\Omega\rangle\Omega\in\cH\ominus\C\Omega$. By reflection positivity, the spatial Fourier transform of \eqref{brk:KL}, and the joint spectral representation of $(H,P)$ with $H=(M^2+P^2)^{1/2}$, the spectral measure of $M$ in the vector $v_f$ is given on every Borel set $D\subset(0,\infty)$ by
+\begin{equation}\label{brk:wf}
+ \langle v_f,\one_D(M)v_f\rangle=\int_D w_f(s)\,\rho_u(ds),\qquad w_f(s)=\int_\R\frac{dp}{4\pi E_s(p)}\,\Big|\int_{\R^2}f(t,y)\,e^{-tE_s(p)+ipy}\,dt\,dy\Big|^2,
+\end{equation}
+where $E_s(p)=(s^2+p^2)^{1/2}$. If $f\ge0$ and $f\not\equiv0$, then the inner integral is strictly positive at $p=0$, hence $w_f(s)>0$ for every $s>0$. Thus $\rho_u$ has the same null sets as the spectral measure of $M$ in $v_f$. In particular $\operatorname{supp}\rho_u\subset\sigma(M|_{\cH\ominus\C\Omega})$, and every atom $s$ of $\rho_u$ is an eigenvalue of $M$ with a nonzero projection of $v_f$ onto its eigenspace, hence belongs to at least one stable particle created from the vacuum by the field.
+
+We next show that $m(u)>\mu$ strictly. By Corollary~\ref{brk:close}, \eqref{zero:two} and Lemma~\ref{zero:twowalls}, $G_u(r)\le G_0(r)\le Cr^{-2}e^{-\mu r}$ for $r\ge1$. An atom of $\rho_u$ at $\mu$ would contribute at least $cr^{-1/2}e^{-\mu r}$ to $G_u(r)$ by \eqref{brk:KL}, so $\rho_u(\{\mu\})=0$. Since $\operatorname{supp}\rho_u\subset\sigma(M|_{\cH\ominus\C\Omega})$ and the latter consists of isolated points below $2m(u)\ge2\mu>\mu$, there is $\delta>0$ such that $\rho_u([0,\mu+\delta))=0$. Because $\mathsf K_0(sr)\le e^{-s(r-1)}\mathsf K_0(s)$ for all $r\ge1$ and $s>0$, \eqref{brk:KL} gives $G_u(x)\le e^{-(\mu+\delta)(|x|-1)}G_u(e)$ for $|x|\ge1$. Repeating the proof of Lemma~\ref{brk:gap} with $\mu+\delta$ in place of $\mu$ shows that $\sigma(M|_{\cH\ominus\C\Omega})\subset[\mu+\delta,\infty)$, so $m(u)\ge\mu+\delta>\mu$. Consequently $2\mu<2m(u)$, so on the closed interval $[0,2\mu]$ the spectrum of $M$ on $\cH\ominus\C\Omega$ consists of finitely many eigenvalues, each with finitely many particles, and $\rho_u$ is a finite sum of point masses on $[0,2\mu]$ with $\rho_u([0,\mu])=0$.
+
+(iii) It is enough to consider $\mu<a<b<2\mu$. Suppose that there are $N$ and a sequence $u_j\to0$ for which $\rho_{u_j}$ has at most $N$ distinct atoms in $(a,b)$. The mass of $\rho_{u_j}$ on $[\mu,2\mu]$ is bounded, since $\mathsf K_0$ is bounded from below there. So for a subsequence the atoms and their weights converge, and the vague limit of the measures on $(a,b)$ is a sum of at most $N$ point masses. By Lemma~\ref{brk:vague} it is $\rho_0$ on $(a,b)$. But this measure has a positive density by \eqref{brk:rho0}, a contradiction. In the same way, if $\rho_{u_j}(\{s_j\})\ge\epsilon>0$ for some $s_j\in(a,b)$ and $u_j\to0$, then $\rho_0$ has a point mass of at least $\epsilon$ in $[a,b]$, and this is false. For the last claim in the case $a=\mu$ or $b=2\mu$ note that $\rho_0$ has no point masses at $\mu$ and $2\mu$ either.
+
+(ii) By (i) $m(u)>\mu$, and by (iii) for $a=\mu$ and $b=\mu+\epsilon$ there is a mass in $(\mu,\mu+\epsilon)$, if $u$ is small. Parts (iv) and (v) follow from Theorems~\ref{rate:main} and~\ref{trial:main} below.
+\end{proof}
+
+
+\subsection{How many particles there are at least}\label{rate:sec}
+The two inequalities also give a rate. By Proposition~\ref{zero:jump} $\mathsf M_u-\mathsf M_0\le Cu$ for $u\le1$, so Corollary~\ref{brk:close} says that $0\le G_0-G_u\le Cu$ at all distances.
+\begin{theorem}\label{rate:main}
+Let $\mu\le a<b\le2\mu$. There are $c,u_0>0$ such that for $0<u\le u_0$ the measure $\rho_u$ has at least $c\log\frac1u$ distinct atoms in $(a,b)$.
+\end{theorem}
+This is far from what one expects. One expects the number of atoms to be of order $\frac1u$. In the next section we prove a lower bound of this order for the number of particles counted with multiplicity.
+\begin{proof}
+For $t\ge1$ let
+\[
+ F_u(t)=\int_\R G_u(t,y)\,dy=\int\frac{e^{-ts}}{2s}\,\rho_u(ds),
+\]
+where we used \eqref{brk:KL} and $\int_\R\mathsf K_0\big(s\sqrt{t^2+y^2}\big)\,dy=\pi s^{-1}e^{-ts}$. By Proposition~\ref{zero:pair} $G_0(t,y)\le Ce^{-\mu|y|}$. We use this bound for $|y|\ge\frac1\mu\log\frac1u$, and $G_0-G_u\le Cu$ for the other $y$. So for $u\le\frac12$
+\begin{equation}\label{rate:F}
+ 0\le F_0(t)-F_u(t)\le C\,u\log\tfrac1u\qquad(t\ge1).
+\end{equation}
+
+\emph{The number of the atoms.} We may assume that $\rho_u$ has only finitely many atoms in $(a,b)$. Let $N\ge1$ be an integer that is not smaller than their number, and let $\zeta_1,\dots,\zeta_N\in(0,1)$ be such that the numbers $e^{-s}$ for these atoms $s$ are among them. Let $s_0=\frac{a+b}2$ and $\zeta_0=e^{-s_0}$. We choose $\delta\in(0,\frac12]$ such that $|e^{-s}-\zeta_0|\ge2\delta$ for all $s\ge\mu$ outside of $(a,b)$, and put for an integer $K\ge1$
+\[
+ Q(\zeta)=\zeta\,\prod_{i=1}^N(\zeta-\zeta_i)^2\,\big(1-(\zeta-\zeta_0)^2\big)^{2KN}=\sum_{k\ge1}q_k\,\zeta^k .
+\]
+We look at $\int Q(e^{-s})\frac1{2s}\rho(ds)$ for $\rho=\rho_u$ and for $\rho=\rho_0$. We have $0\le Q(\zeta)\le\zeta$ on $(0,1)$. Since $\rho_u$ is purely atomic in $(a,b)$, the interval $(a,b)$ contributes nothing to the integral for $\rho_u$. For the other $s\ge\mu$ we have $Q(e^{-s})\le e^{-s}(1-4\delta^2)^{2KN}\le e^{-s}e^{-8\delta^2KN}$. So
+\[
+ \int Q(e^{-s})\,\frac{\rho_u(ds)}{2s}\le e^{-8\delta^2KN}F_u(1)\le C\,e^{-8\delta^2KN}.
+\]
+For $\rho_0$ we only use the points $s$ with $|e^{-s}-\zeta_0|\le\delta$. They form a compact interval in $(a,b)$, on which the density of $\rho_0$ is at least a positive constant. There $1-(\zeta-\zeta_0)^2\ge e^{-2\delta^2}$. By Jensen's inequality
+\[
+ \frac1{2\delta}\int_{\zeta_0-\delta}^{\zeta_0+\delta}\prod_{i=1}^N(\zeta-\zeta_i)^2\,d\zeta\ \ge\ \exp\Big(\sum_{i=1}^N\frac1\delta\int_{\zeta_0-\delta}^{\zeta_0+\delta}\log|\zeta-\zeta_i|\,d\zeta\Big)\ \ge\ e^{-2N(1+\log\frac1\delta)} ,
+\]
+since the last integral is the smallest one for $\zeta_i=\zeta_0$. So with a constant $c_\delta>0$
+\[
+ \int Q(e^{-s})\,\frac{\rho_0(ds)}{2s}\ge c_\delta\,e^{-4\delta^2KN-2N(1+\log\frac1\delta)} .
+\]
+We choose $K$ so large, depending on $\delta$ only, that this is at least twice the upper bound for $\rho_u$, for all $N\ge1$. The coefficients of $Q$ satisfy $\sum_k|q_k|\le4^N\cdot5^{2KN}$, because $|\zeta_i|\le1$ and $|\zeta_0|\le1$. So by \eqref{rate:F} for $t=k$
+\[
+ \tfrac12c_\delta\,e^{-4\delta^2KN-2N(1+\log\frac1\delta)}\le\sum_k|q_k|\,\big(F_0(k)-F_u(k)\big)\le4^N5^{2KN}\,C\,u\log\tfrac1u .
+\]
+Hence $e^{-C'N}\le C'u\log\frac1u$ with a constant $C'$ that does not depend on $N$ and $u$, and $N\ge c\log\frac1u$ for small $u$. This is true for the smallest admissible $N$, which is the number of the atoms, if this number is not zero. For small $u$ it is not zero, since $N=1$ is not possible.
+\end{proof}
+
+
+\section{How many particles there are}\label{sec:trial}
+In this section we count particles and not poles. Let $\lambda_n=z_n\,(2\mathsf M_0)^{2/3}\kappa^{-1/3}$, $n=1,2,\dots$, be the coefficients of $u^{2/3}$ in \eqref{brk:airy}. So $\lambda_1<\lambda_2<\dots$ are the eigenvalues of the operator
+\[
+ \mathfrak a=-\frac1\kappa\,\frac{d^2}{d\varrho^2}+2\,\mathsf M_0\,\varrho\qquad\text{on }(0,\infty)\text{ with the value zero at }\varrho=0 .
+\]
+\begin{theorem}\label{trial:main}
+Particles are counted with their multiplicity.
+\begin{enumerate}
+\item For every $n$ and every $\varepsilon>0$ there is $u_0>0$ such that for $0<u\le u_0$ there are at least $n$ particles with masses below $\mu+(\lambda_n+\varepsilon)\,u^{2/3}$. In particular $\mu\le m(u)\le\mu+(\lambda_1+\varepsilon)\,u^{2/3}$.
+\item Let $\mu\le a<b\le2\mu$. There are $c,u_0>0$ such that for $0<u\le u_0$ there are at least $\frac cu$ particles with masses in $(a,b)$.
+\end{enumerate}
+\end{theorem}
+Thus the McCoy--Wu coefficients are upper bounds for the leading mass shifts, in the limsup sense of Theorem~\ref{thm:N1}(v), and Theorem~\ref{trial:main}(ii) gives a lower bound of the expected order $\frac1u$ for the number of particles counted with multiplicity. We do not show that the field creates each of these particles from the vacuum, and we have no lower bound of the order $u^{2/3}$ for $m(u)-\mu$.
+
+\emph{The idea.} Flip all spins of an interval of length $r$ at the time zero. This makes two walls at the ends of the interval. In the time $T$ the walls move a little, and the spins between them have the wrong sign on an area of about $Tr$. So the field costs the factor $e^{-2\mathsf M_0uTr}$. We only need this for times $T$ of the order $\log\frac1u$ at most. Then the errors are small enough, and they can be bounded with the inequalities of Griffiths and with the decay of the covariances. For the walls without a field we use the duality of Kramers and Wannier.
+
+\subsection{Flipped bonds}
+Lengths are in units of $R$ lattice steps, the first coordinate is the time, and $\E_{R,u}$ is the mean in the state of \eqref{brk:scale}. Let $\gamma$ be a finite dual edge chain with coefficients in $\Z/2\Z$ (for a collection of paths we take their symmetric difference), and let $\mathfrak D_\gamma=\prod e^{-2\beta\sigma_x\sigma_y}$ be the product over the primal bonds $xy$ crossed by an edge of $\gamma$. With the weight $\mathfrak D_\gamma$ these bonds have the coupling $-\beta$ in place of $\beta$. For functions $F$ let
+\[
+ \langle F\rangle^\gamma_u=\frac{\E_{R,u}[\mathfrak D_\gamma F]}{\E_{R,u}[\mathfrak D_\gamma]} .
+\]
+By Ginibre's inequality \cite{Ginibre}, for all finite sets $A$ of sites
+\begin{equation}\label{trial:G}
+ |\langle\sigma_A\rangle^\gamma_u|\le\E_{R,u}[\sigma_A],\qquad\sigma_A=\prod_{x\in A}\sigma_x .
+\end{equation}
+Indeed, take an independent copy $\tau$ with normal couplings $\beta$ and field $h$, and set $\sigma_x=s_x\tau_x$ with $s_x\in\{\pm1\}$. Write $J_e=-\beta$ on flipped bonds crossed by $\gamma$ and $J_e=\beta$ elsewhere, and $s_e=s_xs_y$ for $e=xy$. In the variables $\tau$ all couplings $\beta+J_es_e\ge0$ and fields $h(1+s_x)\ge0$ are nonnegative, so for each $s$ Griffiths' first inequality gives $\E[(1\pm s_A)\tau_A]\ge0$; summing over $s$ yields $\E_{R,u}[\sigma_A]\pm\langle\sigma_A\rangle^\gamma_u\ge0$.
+The logarithmic derivative of $\E_{R,u}[\mathfrak D_\gamma]$ in the field at a site $x$ is $\langle\sigma_x\rangle^\gamma_u-\E_{R,u}[\sigma_x]\le0$. So $\E_{R,u}[\mathfrak D_\gamma]$ decreases with $u\ge0$.
+
+\emph{Without a field.} Let $\beta^*<\beta_c$ be the dual coupling, $\sinh2\beta\,\sinh2\beta^*=1$, and $\langle\,\cdot\,\rangle^*$ the only state for $\beta^*$ without a field, on the dual lattice. If $\partial\gamma=\{p_1,\dots,p_{2k}\}$ (the mod-$2$ boundary of $\gamma$), then
+\begin{equation}\label{trial:dual}
+ \E_{R,0}[\mathfrak D_\gamma]=\langle\sigma_{p_1}\cdots\sigma_{p_{2k}}\rangle^* .
+\end{equation}
+Indeed in a finite square with plus spins outside the walls form a set $E$ of dual bonds with an even number of bonds at each point, with the weight $e^{-2\beta|E|}$. The flipped bonds change $|E|$ to the number of the bonds in the symmetric difference of $E$ and $\gamma$. These sets have an odd number of bonds exactly at the points $p_i$. Since $e^{-2\beta}=\tanh\beta^*$, this is the high-temperature expansion of the right side \cite{KadanoffCeva}. We have $\beta^*=\beta_c-\frac1R+O(R^{-2})$, so for every $\epsilon>0$ and large $R$ it lies between $\beta_c-\frac{1\pm\epsilon}R$. Let $\mathsf a_R(x-y)=R^{1/4}\langle\sigma_x\sigma_y\rangle^*$. By \cite[Theorem~1.1]{CIM} and \cite[Section~5]{PartFour} (with rhombic mesh $\delta=1/(\sqrt2\,R)$ and signed mass parameter $m'=2\pm2\epsilon$, as in step~3 of the proof of Proposition~\ref{zero:pair}), as $R\to\infty$ this converges uniformly on compact sets away from the origin to the radial disordered ($c=-1$, $u=0$) scaling pair function $\mathsf a$, and
+\begin{equation}\label{trial:a}
+ \mathsf a(x)=\frac Z{2\pi}\,\mathsf K_0(\kappa|x|)+\int_{[\kappa',\infty)}\frac1{2\pi}\,\mathsf K_0(s|x|)\,\tilde\rho(ds),\qquad Z>0,\ \kappa=\tfrac\mu2,\ \kappa'>\kappa,\ \tilde\rho\ge0 .
+\end{equation}
+Indeed, the squeeze via \cite{CIM} just given identifies the limiting pair function $\mathsf a$ with that of the exact disordered ($c=-1$, $u=0$) scaling limit of \cite[Theorem~1.1 and Section~5]{PartFour}, which therefore gives $\mathsf a(x)=\int_{[\kappa^*,\infty)}\frac1{2\pi}\mathsf K_0(s|x|)\,\rho^*(ds)$, where $\kappa^*>0$ is the dual mass gap and $\operatorname{supp}\rho^*\cap[\kappa^*,2\kappa^*)$ consists of isolated points. On the diagonal, $\mathsf a(r)\sim\frac Z{2\pi}\mathsf K_0(4r)$ as $r\to\infty$ with $Z=2\mathsf M_0^2>0$ \cite{WMTB,PalmerTracy} (see also \cite[equations~(1.15)--(1.16) and Proposition~2.3]{WitteForrester}, whose leading term, $p=0$, is $(1-k_{\rm lat}^2)^{1/4}c_N$ with the $c_N$ of \eqref{zero:bc}). By association the decay rate of $\mathsf a$ equals $\kappa^*$, so $\kappa^*=4=\frac\mu2$, the asymptotic forces $\rho^*(\{4\})=Z>0$, and isolation below $2\kappa^*$ gives \eqref{trial:a}. So one wall behaves like one particle of the mass $\kappa$. For the uniform lattice bound, note that $\beta^*=\beta_c-\frac1R+O(R^{-2})\le\beta_c-\frac1{2R}$ for all large $R$; hence Griffiths' inequality and \cite[Theorem~5.1]{PartFour} at scale $2R$ give $\mathsf a_R(x)\le Ce^{-c|x|}$ uniformly in large $R$ for all $|x|\ge2$, while on $\frac12\le|x|\le2$ the bound follows from the uniform compact convergence $\mathsf a_R\to\mathsf a$ just established. Thus $\mathsf a_R(x)\le Ce^{-c|x|}$ for all $|x|\ge\frac12$, uniformly in large $R$. For $k=2$ the inequalities of Griffiths and Lebowitz \cite{Lebowitz} give, with $\mathsf a_{ij}=\mathsf a_R(p_i-p_j)$,
+\begin{equation}\label{trial:four}
+ 0\le R^{1/2}\langle\sigma_{p_1}\sigma_{p_2}\sigma_{p_3}\sigma_{p_4}\rangle^*-\mathsf a_{13}\mathsf a_{24}\le\mathsf a_{12}\mathsf a_{34}+\mathsf a_{14}\mathsf a_{23} .
+\end{equation}
+For $k=4$ the inequality of Newman \cite{NewmanGauss} says that $R\,\langle\sigma_{p_1}\cdots\sigma_{p_8}\rangle^*$ is at most the sum of the products $\mathsf a_{ij}\mathsf a_{kl}\cdots$ over all pairings. So this number is bounded, if the points have mutual distances of at least one half.
+
+\subsection{Two lines in a field}
+Let $I$ be the interval $(y_1,y_2)$ at the time $0$ and $J$ the interval $(y_1',y_2')$ at the time $T\ge2$, with the lengths $r,r'\ge1$. We write $\mathfrak D_I$ and $\mathfrak D_J$ for the functions $\mathfrak D_\gamma$ of these intervals, and
+\[
+ Q_u(I,J)=R^{1/2}\,\E_{R,u}[\mathfrak D_I\,\mathfrak D_J] .
+\]
+Let $S$ be the trapezoid between $I$ and $J$, so $|S|=\frac T2(r+r')$, and let $\ell_i$ be the segment from $p_i=(0,y_i)$ to $p_i'=(T,y_i')$, $i=1,2$. (On the lattice take paths and the enclosed region $S_R$ close to them; for fixed $T$ and $r,r'\le r_1$ we have $A_R:=R^{-2}\#S_R=|S|+O((r_1+T)/R)\to|S|$ as $R\to\infty$. In finite-lattice identities and inequalities below, write $A_R=R^{-2}\#S_R$ for the discrete area and $X(S_R)=R^{-15/8}\sum_{x\in S_R}\sigma_x$; we replace $A_R$ by $|S|$ in the final estimate, absorbing the resulting discretization error for sufficiently large $R$.)
+\begin{proposition}\label{trial:field}
+Let $b\ge1$. There are $C,c_0>0$ such that the following holds, if $|y_i-y_i'|\le bT$ for $i=1,2$, if $\ell_1$ and $\ell_2$ do not come closer than one to each other, and if $0<u\le1$, $uT^2\le c_0$ and $u|S|\le1$. For large $R$
+\[
+ \Big|Q_u(I,J)-\big(1-2u\,\mathsf M_0|S|\big)\,Q_0(I,J)\Big|\le C\,\big(uT^2+u^2|S|^2\big)\,Q_0(I,J) .
+\]
+\end{proposition}
+Here ``large'' may depend on $u$, $T$ and an upper bound for $r$ and $r'$. The proof uses a bound for the influence of the two lines on a spin. Let $\ell=\ell_1\cup\ell_2$. Let $I_i=[\min(y_i,y_i'),\max(y_i,y_i')]$ and $B_i=[0,T]\times I_i$, so that the maximum-norm distance of $x=(t_x,y_x)$ from $B_1\cup B_2$ is $d(x)=\max\big(\operatorname{dist}(t_x,[0,T]),\,\min(\operatorname{dist}(y_x,I_1),\operatorname{dist}(y_x,I_2))\big)$. Let $q(v)=R^{1/2}\E_{R,v}[\mathfrak D_\ell]$ for $0\le v\le1$, and $\mathsf M_{R,v}=R^{1/8}\E_{R,v}[\sigma_0]$.
+\begin{lemma}\label{trial:influence}
+There are $C,\nu>0$ such that for $R\ge R_0$, $0\le v\le1$ and all sites $x$ with $d(x)\ge2$
+\[
+ \Big|R^{1/8}\langle\sigma_x\rangle^\ell_v-\mathsf M_{R,v}\Big|\le\frac C{q(v)}\,e^{-\nu d(x)} .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{brk:two} (GHS), the covariances for the field $v$ are at most those for $v=0$. So by \eqref{zero:bound} and association, as in the proof of Lemma~\ref{brk:gap}, there is $\nu>0$ such that for all these $R$ and $0\le v\le1$ the generator of the rows, and by symmetry the one of the columns, has no spectrum in $(0,\nu)$. Moreover the mean of $R^{1/8}\sigma_x$, given all spins at a distance of at least $\frac15$ from $x$, is bounded by a constant uniformly for $0\le v\le1$ \cite[Theorem~8.1, step~1 of the proof]{PartFour}. Below, all conditioning rows and columns are placed on the primal lattice mesh $\frac1R\Z$ (with $R\ge10$ so $\lfloor R/2\rfloor/R\in[\frac25,\frac12]$ and every distance changes by at most $\frac1R$).
+
+\emph{A point above or below.} Suppose first that $\operatorname{dist}(t_x,[0,T])=d(x)$, so $t_x=T+d$ or $t_x=-d$ with $d=d(x)\ge2$. By symmetry take $t_x=T+d$. Let $w$ be the conditional mean of $R^{1/2}\mathfrak D_\ell$, given the primal row at time $\lceil R(T+1)\rceil/R$. By time reflection across this primal row, $\|w\|^2$ is $R$ times the mean of $\mathfrak D_\ell$ and its mirror image. This decreases with $v$, and for $v=0$ it is the function \eqref{trial:dual} of eight points with mutual distances of at least one half. So $\|w\|\le C$. Conditioning $R^{1/8}\sigma_x$ on the primal row at time $t_x-\lfloor R/2\rfloor/R$ gives a bounded function, so the covariance of $R^{1/2}\mathfrak D_\ell$ and $R^{1/8}\sigma_x$ is at most $C\|w\|\,e^{-\nu(d-2)}$. Divide by $q(v)$.
+
+\emph{A point beside the lines.} Otherwise $\min(\operatorname{dist}(y_x,I_1),\operatorname{dist}(y_x,I_2))=d(x)$, so $x$ has a horizontal distance of at least $d=d(x)\ge2$ from both $B_i$. We use the columns in place of the rows. If $B_1$ and $B_2$ overlap, they lie on the same side of $x$ (since $x\notin B_1\cup B_2$). If $B_1$ and $B_2$ are on the same side of $x$, the proof is the same as above. Otherwise $B_1$ and $B_2$ are disjoint; let $B_1$ be on the left of $x$ and $B_2$ on the right. Let $w_i$ be the conditional mean of $R^{1/4}\mathfrak D_{\ell_i}$, given the nearest primal column in $\frac1R\Z$ at distance at least $1$ from $B_i$ on the side of $x$. As before (now with four points at mutual distances $\ge\frac12$), $\|w_i\|\le C$. Let $\bar w_i$ be the mean of $w_i$. Place two auxiliary primal columns $C_1',C_2'$ at $y_x\pm\lfloor R/2\rfloor/R$ (at distance at least $\frac25>\frac15$ from $x$, and at least $d-\frac74\ge\frac14$ from the two columns next to $B_1,B_2$), and define the operator $M_x$ on $L^2$ of a column by $\langle f,M_xg\rangle=\E_{R,v}[\overline{f(\sigma_{C_1'})}\,R^{1/8}\sigma_x\,g(\sigma_{C_2'})]$. Since $|\E_{R,v}[R^{1/8}\sigma_x\mid\sigma_{C_1'},\sigma_{C_2'}]|\le C$ uniformly in $0\le v\le1$, the Cauchy--Schwarz inequality on the joint law (whose two column marginals are identical) gives $\|M_x\|\le C$. Between the columns next to $B_1,B_2$ and $C_1',C_2'$ sit two transfer operators over distances at least $d-\frac74$. If we replace $w_1$ by $\bar w_1$ or $w_2$ by $\bar w_2$, the error is at most $Ce^{-\nu(d-7/4)}$. So
+\[
+ R^{1/2}\E_{R,v}[\mathfrak D_{\ell_1}\,R^{1/8}\sigma_x\,\mathfrak D_{\ell_2}]=\bar w_1\bar w_2\,\mathsf M_{R,v}+O(e^{-\nu d}),\qquad q(v)=\bar w_1\bar w_2+O(e^{-\nu d}),
+\]
+and $\mathsf M_{R,v}$ is bounded. Subtract $\mathsf M_{R,v}$ times the second equation from the first one, and divide by $q(v)$.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{trial:field}]
+\emph{1. The change of the lines.} Change the signs of all spins in $S_R$. The bonds that cross the boundary of $S_R$ get the other coupling. So the flipped bonds on $I$ and $J$ become normal ones, and those on $\ell$ become flipped ones. In $S_R$ the field changes its sign. With $X(S_R)=R^{-15/8}\sum_{x\in S_R}\sigma_x$ this gives
+\begin{equation}\label{trial:S}
+ Q_u(I,J)=q(u)\,\big\langle e^{-2uX(S_R)}\big\rangle^\ell_u ,\qquad Q_0(I,J)=q(0) .
+\end{equation}
+
+\emph{2. The factor $q(u)$.} We know that $q(u)\le q(0)$. We show $q(u)\ge(1-CuT^2)\,q(0)$. By \eqref{trial:four}, \eqref{trial:dual} and \eqref{trial:a} $q(0)\ge e^{-C_bT}$ for large $R$. For $v\le u$
+\[
+ \frac d{dv}\log q(v)=R^{-2}\sum_x\Big(R^{1/8}\langle\sigma_x\rangle^\ell_v-\mathsf M_{R,v}\Big) .
+\]
+(For fixed $R$ this holds in finite squares and also in the limit, since $\mathfrak D_\ell$ depends on finitely many spins, and the covariances of the spins decay exponentially, uniformly in the square.) We take a constant $C_b'$ and divide the sum. The sites with $d(x)\le C_b'T$ have an area of at most $CT^2$, and by \eqref{trial:G} each bracket is between $-2\mathsf M_{R,v}$ and $0$. For the other ones use the lemma. If $q(v)\ge\frac12q(0)$ and $C_b'$ is large, their sum is at most $CTe^{C_bT-\nu C_b'T}\le C$. So as long as $q(v)\ge\frac12q(0)$, the derivative is at least $-CT^2$, and $q(v)\ge q(0)\,e^{-CT^2v}$. If $c_0$ is small, this is more than $\frac12q(0)$ for all $v\le u$. By continuity it holds up to $v=u$.
+
+\emph{3. Bound from below.} For small $c_0$ we have $1-CuT^2>0$. By Jensen's inequality and \eqref{trial:G},
+\[
+ Q_u(I,J)\ge q(u)\,e^{-2u\langle X(S_R)\rangle^\ell_u}\ge q(u)\,e^{-2u\,\mathsf M_{R,u}A_R}\ge(1-CuT^2)\,(1-2u\,\mathsf M_{R,u}A_R)\,q(0) ,
+\]
+where the last step holds regardless of the sign of $1-2u\,\mathsf M_{R,u}A_R$, and the cross term $2Cu^2\mathsf M_{R,u}T^2A_R\ge0$ may be dropped.
+
+\emph{4. Bound from above.} Since $e^{-w}\le1-w+\frac12w^2e^{|w|}$ and $e^{|w|}\le2\cosh w$,
+\[
+ \big\langle e^{-2uX(S_R)}\big\rangle^\ell_u\le1-2u\,\langle X(S_R)\rangle^\ell_u+4u^2\,\big\langle X(S_R)^2\cosh(2uX(S_R))\big\rangle^\ell_u .
+\]
+The power series of the last function has only positive coefficients. So by \eqref{trial:G} we may replace the mean by $\E_{R,u}$. For large $R$ we have $A_R\ge\frac12$ and $uA_R\le\frac32$ (since $|S|\ge1$ and $u|S|\le1$), so with $z=|X(S_R)|/A_R$ we use $z^2\cosh(3z)\le2\cosh(4z)$ to get $X(S_R)^2\cosh(2uX(S_R))\le2A_R^2\cosh\big(4X(S_R)/A_R\big)$. By Griffiths' first inequality for $u\ge0$, all odd moments of $X(S_R)$ are nonnegative, so $\E_{R,u}[\cosh(4X(S_R)/A_R)]\le\E_{R,u}[e^{4X(S_R)/A_R}]$. The logarithm of $\E_{R,u}[e^{4X(S_R)/A_R}]$ is at most $\frac4{A_R}$ times the mean of $X(S_R)$ in a field that is at most $9$, and this is bounded. Hence the last term is at most $Cu^2A_R^2$. By Lemma~\ref{trial:influence} and step~2, with the same division of the sites, $\langle X(S_R)\rangle^\ell_u\ge\mathsf M_{R,u}A_R-CT^2$. So
+\[
+ Q_u(I,J)\le q(0)\,\big(1-2u\,\mathsf M_{R,u}A_R+CuT^2+Cu^2A_R^2\big) .
+\]
+Finally $0\le\mathsf M_{R,u}-\mathsf M_{R,0}\le Cu$ by the proof of Proposition~\ref{zero:jump} (giving $u(\mathsf M_{R,u}-\mathsf M_{R,0})|S|\le Cu^2|S|\le Cu^2|S|^2$ since $|S|\ge1$), $\mathsf M_{R,0}\to\mathsf M_0$, and $A_R=|S|+O((r_1+T)/R)\to|S|$ as $R\to\infty$.
+\end{proof}
+
+\subsection{Trial states}
+Let $u>0$ and fix an integer $t\in\N=\{1,2,\dots\}$. Let $H_R$ be the generator of the normalized row transfer operators on $L^2$ of a row, $U_R$ the spatial lattice translations, $\Omega_R=1$, and $w^\circ=w-\langle\Omega_R,w\rangle\Omega_R$ (with the analogous convention $w^\circ=w-\langle\Omega,w\rangle\Omega$ in the continuum $\cH$). Take the primal rows at times $j/R$ ($j\in\Z$), so horizontal dual intervals lie at times $(j+\frac12)/R$. Let $V$ be a finite-dimensional space of continuous functions with support in $[1,r_1]$. For $f\in V$ and $r\in\frac1R\Z\cap[1,r_1]$ let $I_r$ be a horizontal dual interval of length $r$ at the dual time $-\frac1{2R}$, centered at a point $c_r$ with $|c_r|\le\frac1{2R}$. Put $s_R=\lceil Rt/2\rceil/R$ (so $s_R$ and $t-s_R=\lfloor Rt/2\rfloor/R$ are primal lattice times with $s_R\to\frac t2$ and $t-s_R\to\frac t2$), and define the row functions
+\[
+ \psi_{r,R}=\E_{R,u}\big[R^{1/4}\,\mathfrak D_{I_r}\,\big|\,\text{row at the time }s_R\big],\quad \tilde\Phi_{f,R}=R^{-1}\sum_rf(r)\,\psi_{r,R},\quad \Phi_{f,R}=e^{-(t-s_R)H_R}\tilde\Phi_{f,R} .
+\]
+By time reflection across the primal row at the time $s_R$, $\|\psi_{r,R}\|_2^2=Q_u(I_r,I_r')\le Q_0(I_r,I_r')$, where $I_r'$ is the mirror image of $I_r$ at the dual time $2s_R+\frac1{2R}$ (at separation $2s_R+\frac1R\ge t+\frac1R\ge1$ from $I_r$). Since $r\ge1$, all four endpoints have mutual distances at least $1$, so by \eqref{trial:dual} and \eqref{trial:four}, $\|\psi_{r,R}\|_2\le C$ uniformly in $r\in[1,r_1]$ and large $R$. Hence $\|\tilde\Phi_{f,R}\|_2\le C\,R^{-1}\sum_r|f(r)|\le2C\|f\|_1$ for all sufficiently large $R$ (depending on $V$). Write $E_{[-L,L]}$ for conditional expectation given the spins of the row in $[-L,L]$. In \cite[Section~3.1, (H2)]{PartFour} (at fixed $u>0$), $U=\operatorname{supp}(\mathfrak D_{I_r})$ lies in the slab $[-\frac1R,0]\times\R$ at vertical distance $s_R\ge\frac t2>0$ from the row $\{s_R\}\times\R$ and is covered by at most $r+2$ patches; taking $N=\{s_R\}\times[-L,L]$ and $V_{\rm out}=\{s_R\}\times((-\infty,-L-\frac1R]\cup[L+\frac1R,\infty))$ for integer $L\ge\frac{r_1}2+d_0(u)$, since $\mathfrak D_{I_r}\ge0$ the logarithmic density bound of (H2) together with $|a-b|\le|\log(a/b)|(a+b)$ ($a,b>0$) gives
+\[
+ |\psi_{r,R}-E_{[-L,L]}\psi_{r,R}|\le C_u(r+2)\,e^{-\nu_u(L-r/2)}\big(\psi_{r,R}+E_{[-L,L]}\psi_{r,R}\big) .
+\]
+Taking $L^2$ norms and using contractivity of $E_{[-L,L]}$ and $\|\psi_{r,R}\|_2\le C$ gives
+\[
+ \|\tilde\Phi_{f,R}-E_{[-L,L]}\tilde\Phi_{f,R}\|_2\le C_u'(r_1+2)\,e^{-\nu_u(L-r_1/2)}\|f\|_1
+\]
+for all sufficiently large $R$ (depending on $u$ and $V$, uniformly in $L$). Thus in the ultraproduct $\mathcal K$ of \cite[Section~4.1]{PartTwo} (along a fixed nonprincipal ultrafilter), $\Phi_f=e^{-(t/2)H}\tilde\Phi_f$ (represented by $e^{-(t-s_R)H_R}\tilde\Phi_{f,R}$, since $t-s_R=\lfloor Rt/2\rfloor/R$) is the norm limit as integer $L\to\infty$ of vectors in $e^{-(t/2)H}E_{[-L,L]}\mathcal K\subset\cH$ \cite[Section~3.1, (H5)(b)]{PartFour}, so $\Phi_f\in\cH$. Let $\mathsf v_f=\Phi_f^\circ\in\cH\ominus\C\Omega$, and let $U(a)$ be the translation by $a\in\R$ in space. Fix a basis $f_1,\dots,f_n$ of $V$. For each $m\in\N$, (H2) and (H5)(b) give local functionals $\mathsf A_{j,m}$ with $\|\Phi_{f_j}-\mathsf A_{j,m}\Omega\|_{\mathcal K}<\frac1m$, so the set of $R$ where $\|\Phi_{f_j,R}-\mathsf A_{j,m,R}\Omega_R\|_2<\frac1m$ for all $j$ (where $\mathsf A_{j,m,R}=\E_{R,u}[\mathsf A_{j,m}(X_R)\mid\text{row at the time }0]$) lies in the ultrafilter and is therefore infinite. Diagonalizing yields a countable sequence $R_k\to\infty$ with $\limsup_{k\to\infty}\|\Phi_{f_j,R_k}-\mathsf A_{j,m,R_k}\Omega_{R_k}\|_2\le\frac1m$ for all $j,m$. By \cite[Section~3.1, (H4)]{PartFour} and contractivity of $U_{R_k}(\tilde a_{R_k})e^{-\tau H_{R_k}}$ (with $\tilde a_{R_k}=\lfloor R_ka\rfloor/R_k\to a$), for every $f,g\in V$, $a\in\R$ and $\tau\in\{0,1,2\}$,
+\begin{equation}\label{trial:form}
+\begin{aligned}
+ \langle\mathsf v_f,U(a)\,e^{-\tau H}\,\mathsf v_g\rangle
+ &=\lim_{k\to\infty}\big\langle\Phi_{f,R_k}^\circ,U_{R_k}(\tilde a_{R_k})\,e^{-\tau H_{R_k}}\Phi_{g,R_k}^\circ\big\rangle\\
+ &=\lim_{k\to\infty}R_k^{-2}\sum_{r,r'}\overline{f(r)}\,g(r')\,K_{R_k,u}\big(I_r,J_{r',\tilde a_{R_k}}\big) ,
+\end{aligned}
+\end{equation}
+where $T=2t+\tau$, $T_R=2s_R+\frac1R+2(t-s_R)+\tau=T+\frac1R\to T$, $J_{r',\tilde a_R}$ is the horizontal dual interval of length $r'$ centered at $c_{r'}+\tilde a_R$ at the dual time $T_R-\frac1{2R}$ (so its vertical separation from $I_r$ is exactly $T_R$), we used time-reflection symmetry across the primal row at the time $t$ and stationarity in time, and
+\[
+ K_{R,u}(I,J)=Q_u(I,J)-R^{1/4}\E_{R,u}[\mathfrak D_I]\;R^{1/4}\E_{R,u}[\mathfrak D_J] .
+\]
+Note that no pointwise limit of $K_{R,u}(I,J)$ is needed. Let $\mathsf G_T(f,g)$ be the integral of \eqref{trial:form} over $a\in\R$. Let $\omega_s(p)=(s^2+p^2)^{1/2}$, let $\omega=\omega_\kappa$, and let $\mathsf A_T$ be the operator on $L^2(\R)$ that multiplies the Fourier transform by
+\[
+ \hat{\mathsf a}_T(p)^2,\qquad\hat{\mathsf a}_T(p)=\int e^{-ipy}\,\mathsf a(T,y)\,dy=\frac Z{2\omega(p)}\,e^{-T\omega(p)}+\int\frac{e^{-T\omega_s(p)}}{2\,\omega_s(p)}\,\tilde\rho(ds) .
+\]
+\begin{lemma}\label{trial:matrix}
+There are $C,c_0>0$ such that for $T\in\N$, $T\ge2$, and for all continuous $f,g$ with support in $[r_0,r_1]$, if $r_0\ge CT$, $uT^2\le c_0$ and $uTr_1\le c_0$,
+\[
+ \Big|\mathsf G_T(f,g)-\big\langle f,\big(\mathsf A_T-u\,\mathsf M_0T\,(r\,\mathsf A_T+\mathsf A_T\,r)\big)\,g\big\rangle\Big|\le C\Big(\big(uT^2+u^2T^2r_1^2\big)\,e^{-2\kappa T}+e^{-5\kappa T}\Big)\,\|f\|\,\|g\| ,
+\]
+where $r$ denotes multiplication by the variable.
+\end{lemma}
+\begin{proof}
+We bound the finite-$R$ integral $\mathsf G_{T,R}(f,g)=\int_\R R^{-2}\sum_{r,r'}\overline{f(r)}\,g(r')\,K_{R,u}(I_r,J_{r',\tilde a_R})\,da$ uniformly for large $R$, using the actual vertical separation $T_R=T+\frac1R$ and centers $c_r,c_{r'}+\tilde a_R$, and pass to the limit along $R_k\to\infty$. First, for $|a|\ge C'(r+r')$ the intervals $I_r$ and $J_{r',\tilde a_R}$ have a horizontal distance of at least $\frac{|a|}2$ for large $R$. As in the proof of Lemma~\ref{trial:influence}, with columns between them, $|K_{R,u}(I_r,J_{r',\tilde a_R})|\le Ce^{-\nu|a|/2+2\nu}$ uniformly in large $R$. For $|a|\le C'(r+r')$ we have $|K_{R,u}|\le C$ uniformly in large $R$ by $0\le Q_u\le Q_0$ and \eqref{trial:four}. Thus the integrand in \eqref{trial:form} has an $R$-uniform integrable majorant $C_{f,g}e^{-\nu|a|/2}$ in $a$, so $\mathsf G_T(f,g)=\lim_{k\to\infty}\mathsf G_{T,R_k}(f,g)$ by dominated convergence, and the region $|a|\ge C'(r+r')$ contributes at most $Ce^{-5\kappa T}\|f\|\|g\|$ for large $C'$.
+
+The left ends of $I_r$ and $J_{r',\tilde a_R}$ differ horizontally by $\tilde a_R+c_{r'}-c_r-\frac{r'-r}2=a-\frac{r'-r}2+O(\frac1R)$, the right ends by $a+\frac{r'-r}2+O(\frac1R)$, and their vertical separation is $T_R=T+\frac1R$. For $R\to\infty$, since $T\ge2$, $\mathsf a_R(T_R,\cdot)\to\mathsf a(T,\cdot)$ uniformly on compact sets with exponential majorant $Ce^{-c|y|}$. Hence the $a$-integral of $\mathsf a_{13}\mathsf a_{24}$ converges to the convolution of $\mathsf a(T,\cdot)$ with itself as a function of $r'-r$, which is the kernel of $\mathsf A_T$ (here $1,2$ are the ends of $I_r$ and $3,4$ those of $J_{r',\tilde a_R}$). Since $R^{-2}|S_R|=\frac{T_R}2(r+r')+O((r_1+T)/R)\to\frac T2(r+r')=|S|$, the main term in the claim comes from $\mathsf a_{13}\mathsf a_{24}\,(1-2u\mathsf M_0|S|)$ after passing to $R_k\to\infty$ for continuous $f,g$. By \eqref{trial:a} we have $0\le\hat{\mathsf a}_T(p)\le\hat{\mathsf a}_T(0)\le Ce^{-\kappa T}$ for $T\ge2$, so $\|\mathsf A_T\|\le Ce^{-2\kappa T}$.
+
+Let first both ends move by at most $6T$. Since $r_0\ge CT$ with $C\ge13$ and $|y_i-y_i'|\le6T$, the boxes $B_1,B_2$ are horizontally separated by at least $r-12T\ge T\ge2>1$, and the Euclidean distance between the slanted sides $\ell_1,\ell_2$ is at least $\min(r,r')/\sqrt{1+6^2}\ge r_0/\sqrt{37}\ge1$, so $\ell_1,\ell_2$ satisfy the separation hypothesis of Proposition~\ref{trial:field}. Then Proposition~\ref{trial:field} for $b=6$ and \eqref{trial:four} apply for large $R$. The error in the proposition gives the first term on the right, by the positivity of the kernels. The products $\mathsf a_{12}\mathsf a_{34}$ and $\mathsf a_{14}\mathsf a_{23}$, and the product that is subtracted in $K_{R,u}$, are at most $Ce^{-c(r+r')}$, because $\E_{R,u}[\mathfrak D_I]$ decreases with $u$, and since the distances in $\mathsf a_{14}\mathsf a_{23}$ add up to at least $r+r'$. Here $r+r'\ge2CT$, and the admissible $a$'s form an interval of length at most $12T+2/R$. So the contribution of these terms to the kernel is much smaller than $e^{-5\kappa T-c'|r-r'|}$, if the constant in $r_0\ge CT$ is large.
+
+Now let one of the ends move by $y$ with $|y|\ge6T$, and keep $|a|\le C'(r+r')$. For fixed $T$ and $r_1$, the endpoint displacements $(T_R,\tilde a_R+c_{r'}-c_r\pm\frac{r'-r}2)$ lie in a compact set away from the origin where $\mathsf a_R\to\mathsf a$ uniformly and $\mathsf a>0$, so $\mathsf a_R(T_R,y)\le2\mathsf a(T,y)\le Ce^{-\kappa(T^2+y^2)^{1/2}}$ for large $R$. Since $(T^2+y^2)^{1/2}\ge5T+\frac{|y|}6$, $\mathsf a_{13}\mathsf a_{24}$ and its product with $u|S|\le C$ contribute at most $Ce^{-5\kappa T}$ to the norm. Using $0\le Q_u\le Q_0$ and \eqref{trial:four}, the other products are at most $Ce^{-c(r+r')}$ as before, and the length of the interval of the $a$ does no harm. The same estimate for the limit function $\mathsf a$ bounds the part $|a|\ge C'(r+r')$ of the integral of $\mathsf a_{13}\mathsf a_{24}(1-2u\mathsf M_0|S|)$, since both ends move by at least $6T$ there. Passing to the limit $R_k\to\infty$ gives the lemma.
+\end{proof}
+
+By \cite[Section~6.1]{PartTwo} and \cite[Section~3.2]{PartFour} $\cH\ominus\C\Omega=L^2(\R,dP)\otimes\mathfrak h$, where $M$ acts on $\mathfrak h$ and $H=(M^2+P^2)^{1/2}$. The multiplicity of a mass is the dimension of the eigenspace of $M$ on $\mathfrak h$.
+\begin{lemma}\label{trial:minmax}
+Let $V$ be a linear space of functions $f$ as above of dimension $n$, and $T=2t\ge2$. Let $E>0$.
+\begin{enumerate}
+\item If $\mathsf G_{T+1}(f,f)>e^{-E}\,\mathsf G_T(f,f)$ for all $f\in V\setminus\{0\}$, then the spectral subspace of $M$ on $\mathfrak h$ for $(0,E)$ has at least the dimension $n$.
+\item For $\epsilon>0$, if $\mathsf G_{T+2}(f,f)-2e^{-E}\mathsf G_{T+1}(f,f)+e^{-2E}\mathsf G_T(f,f)<\epsilon^2\,\mathsf G_T(f,f)$ for all $f\in V\setminus\{0\}$, then the spectral subspace for $|e^{-M}-e^{-E}|\le2\epsilon$ has at least the dimension $n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By the last proof the function \eqref{trial:form} of $a$ is integrable. Choosing a basis $f_1,\dots,f_n$ of $V$, there is a single null set outside of which $2\pi\,\langle\mathsf v_f(P),e^{-\tau H}\mathsf v_g(P)\rangle_{\mathfrak h}$ (where $H=(M^2+P^2)^{1/2}$ on $\mathfrak h$ at fixed $P$) equals its continuous Fourier transform for all $f,g\in V$ and $\tau\in\{0,1,2\}$, with value $\mathsf G_{2t+\tau}(f,g)$ at $P=0$. Since $V$ has a finite dimension, the strict inequalities hold for almost every small $P$ too, with the forms at $P$. We fix such a $P$ (with $|P|\le\epsilon$ in (ii)). In (i) let $w=\mathsf v_f(P)$ be orthogonal to the spectral subspace. Then $H\ge M\ge E$ on $w$, and $\langle w,e^{-H}w\rangle\le e^{-E}\|w\|^2$. So $f=0$. Hence the map $f\mapsto\mathsf v_f(P)$, followed by the projection onto this subspace, is injective on $V$. In (ii) the left side is $\|(e^{-H}-e^{-E})w\|^2$ up to the factor $2\pi$; since $|e^{-\sqrt{s^2+P^2}}-e^{-s}|\le|P|\le\epsilon$ uniformly in $s\ge0$, if $w$ is orthogonal to the subspace $|e^{-M}-e^{-E}|\le2\epsilon$ then $\|(e^{-H}-e^{-E})w\|\ge\epsilon\|w\|$, forcing $f=0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{trial:main}}
+Below $2\mu\le2m(u)$ the spectrum of $M$ consists of isolated masses of particles, each with a finite multiplicity, by \cite[Theorem~1.1]{PartFour} and Lemma~\ref{brk:gap}. So the dimensions in Lemma~\ref{trial:minmax} are numbers of particles. For bounded $p$ and $T\ge2$ \eqref{trial:a} gives
+\begin{equation}\label{trial:symbol}
+ \hat{\mathsf a}_T(p)^2=\Big(\frac Z{2\omega(p)}\Big)^2e^{-2T\omega(p)}\,\big(1+O(e^{-cT})\big),\qquad\text{and}\qquad\hat{\mathsf a}_T(p)^2\le C\,e^{-2\kappa T}\quad\text{for all }p ,
+\end{equation}
+because $\int e^{-s}s^{-1}\tilde\rho(ds)$ is finite.
+
+(i) The smooth functions with compact support in $(0,\infty)$ are a form core of $\mathfrak a$. So by the principle of Rayleigh and Ritz there is a space $V_1$ of such functions $\chi$ of dimension $n$ with $\langle\chi,\mathfrak a\chi\rangle\le(\lambda_n+\frac\varepsilon2)\|\chi\|^2$. Let $V$ be the space of the functions $f(r)=u^{1/6}\chi(u^{1/3}r)$, $\chi\in V_1$. Choose an even integer $T=2t\in2\N$ within $2$ of $C_1\log\frac1u$, with $C_1$ so large that $e^{-cT}=o(u^{2/3})$ and $e^{-3\kappa T}=O(u)$, and apply Lemma~\ref{trial:matrix} at $T$ and $T+1$. On $V$ we have $r_0\ge cu^{-1/3}$ and $r_1\le Cu^{-1/3}$. So the hypotheses of Lemma~\ref{trial:matrix} hold for small $u$, and its error is at most $Cu\,(\log\frac1u)^2\,e^{-2\kappa T}\|f\|\|g\|$, because $u^2T^2r_1^2\le Cu^{4/3}(\log\frac1u)^2$. Split the momentum integral at $|p|=1$ (that is, $|q|=u^{-1/3}$ in the rescaled variable $q=u^{-1/3}p$). Since $0\le e^{-x}-(1-x)\le\frac12x^2$ for $x=2T(\omega(p)-\kappa)\ge0$ and $0\le\frac{p^2}{2\kappa}-(\omega(p)-\kappa)\le Cp^4$, we have $|e^{-2T(\omega(p)-\kappa)}-(1-\frac T\kappa p^2)|\le C(T+T^2)p^4$ for all $p$. On $|p|\le1$ this gives an error $O(T^2u^{4/3})=o(u^{2/3})$, while on $|p|>1$ we use $\hat{\mathsf a}_T(p)^2\le Ce^{-2\kappa T}$ and $\int_{|q|>u^{-1/3}}(1+q^2)|\hat\chi(q)|^2\,dq=O(u^K)$ for every $K$, by rapid decay of $\hat\chi$ for $\chi\in V_1\subset C_c^\infty((0,\infty))$. With \eqref{trial:symbol} we get for $f,g\in V$ that belong to $\chi,\chi_1\in V_1$
+\[
+ \mathsf G_T(f,g)=\Big(\frac Z{2\kappa}\Big)^2e^{-2\kappa T}\Big(\langle\chi,\chi_1\rangle-u^{2/3}\,\big(T\,\langle\chi,\mathfrak a\chi_1\rangle+\kappa^{-2}\langle\chi',\chi_1'\rangle\big)+o(u^{2/3})\,\|\chi\|\|\chi_1\|\Big) .
+\]
+The term with $\kappa^{-2}$ comes from $\omega(p)^{-2}$, and it is the same for $T$ and $T+1$. Let $E=\mu+(\lambda_n+\varepsilon)u^{2/3}$, where $\mu=2\kappa$. Then
+\[
+ \mathsf G_{T+1}(f,f)-e^{-E}\,\mathsf G_T(f,f)=\Big(\frac Z{2\kappa}\Big)^2e^{-2\kappa(T+1)}\,u^{2/3}\Big((\lambda_n+\varepsilon)\|\chi\|^2-\langle\chi,\mathfrak a\chi\rangle+o(1)\|\chi\|^2\Big),
+\]
+and this is positive for small $u$ and $\chi\ne0$. Now Lemma~\ref{trial:minmax}(i) is the claim.
+
+(ii) We may assume $\mu<a<b<2\mu$. Let $E=\frac{a+b}2$, and choose $p_0>0$ with $2\omega(p_0)=E$ and $\epsilon>0$ such that all $s$ with $|e^{-s}-e^{-E}|\le2\epsilon$ are in $(a,b)$. Let $\chi$ be smooth with support in $(0,1)$ and $\|\chi\|=1$, and
+\[
+ f_k(r)=\ell^{-1/2}\,e^{ip_0r}\,\chi\Big(\frac r\ell-k\Big),\qquad k_0\le k\le\frac{\theta}{\ell u} .
+\]
+Let $V$ be the span of these functions. We choose the numbers in this order: $T=2t\in2\N$ large, $\varsigma\in(0,\frac1T]$ small, $\ell$ large (so that $(\ell\varsigma)^{-2}\|\chi'\|^2\le\frac12$ and the high-momentum error below is small), $k_0$ large, $\theta$ small, and then $u$ small. For $f=\sum_kc_kf_k$ we have $\|f\|^2=\sum_k|c_k|^2$ and $\|(-i\frac d{dr}-p_0)f\|=\ell^{-1}\|\chi'\|\,\|f\|$, since the supports are disjoint. So for each $\varsigma>0$ the momenta $p$ with $|p-p_0|\ge\varsigma$ contribute at most $C(\ell\varsigma)^{-2}\|f\|^2$ to $\|f\|^2$. By \eqref{trial:symbol}, with $\varsigma=\varsigma_T\le\frac1T$ small enough,
+\[
+ \begin{aligned}
+ \langle f,\mathsf A_Tf\rangle&\ge c\,e^{-TE}\|f\|^2,\\
+ \big\langle f,\big(\mathsf A_{T+2}-2e^{-E}\mathsf A_{T+1}+e^{-2E}\mathsf A_T\big)f\big\rangle&\le C\Big(\varsigma^2+e^{-cT}+\frac{e^{T(E-2\kappa)}}{(\ell\varsigma)^2}\Big)e^{-TE}\|f\|^2,
+\end{aligned}
+\]
+where $c$ and $C$ do not depend on $T$ and $\ell$. Indeed up to the factor $1+O(e^{-cT})$ in each term the symbol of the second operator is $\hat{\mathsf a}_T(p)^2(e^{-2\omega(p)}-e^{-E})^2$. If $T$ is large, $\varsigma$ small and $\ell$ large, the bracket is as small as we like. By Lemma~\ref{trial:matrix} the forms $\mathsf G$ differ from those of the $\mathsf A$ by at most
+\[
+ C\Big(\big(T\theta+uT^2+T^2\theta^2\big)\,e^{-2\kappa T}+e^{-5\kappa T}\Big)\|f\|^2 ,
+\]
+because $r_1\le\frac{2\theta}u$. We have $E<2\mu=4\kappa$. So the last term is much smaller than $e^{-TE}$ for large $T$, and the first ones are so for small $\theta$ and $u$. Hence the hypothesis of Lemma~\ref{trial:minmax}(ii) holds. The dimension of $V$ is at least $\frac\theta{2\ell u}$ for small $u$. \qed
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BorodinOkounkov} A. Borodin and A. Okounkov, \emph{A Fredholm determinant formula for Toeplitz determinants}, Integral Equations Operator Theory \textbf{37} (2000), 386--396.
+\bibitem{CGN} F. Camia, C. Garban and C.~M. Newman, \emph{Planar Ising magnetization field II. Properties of the critical and near-critical scaling limits}, arXiv:1307.3926.
+\bibitem{CIM} D. Chelkak, K. Izyurov and R. Mahfouf, \emph{Universality of spin correlations in the Ising model on isoradial graphs}, Ann. Probab. \textbf{51} (2023), 840--898.
+\bibitem{DIK} P. Deift, A. Its and I. Krasovsky, \emph{Toeplitz matrices and Toeplitz determinants under the impetus of the Ising model: some history and some recent results}, Comm. Pure Appl. Math. \textbf{66} (2013), 1360--1438.
+\bibitem{FonsecaZamolodchikov} P. Fonseca and A. Zamolodchikov, \emph{Ising spectroscopy I: mesons at $T<T_c$}, arXiv:hep-th/0612304.
+\bibitem{FKG} C.~M. Fortuin, P.~W. Kasteleyn and J. Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm. Math. Phys. \textbf{22} (1971), 89--103.
+\bibitem{GeronimoCase} J.~S. Geronimo and K.~M. Case, \emph{Scattering theory and polynomials orthogonal on the unit circle}, J. Math. Phys. \textbf{20} (1979), 299--310.
+\bibitem{Ginibre} J. Ginibre, \emph{General formulation of Griffiths' inequalities}, Comm. Math. Phys. \textbf{16} (1970), 310--328.
+\bibitem{PartTwo} D. Goel, \emph{Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory}, version 2, Zenodo, doi:10.5281/zenodo.25599031 (2026).
+\bibitem{PartFour} D. Goel, \emph{Two-Dimensional Ising and $\phi^4$ Field Theories Consist Entirely of Particles in a Magnetic Field and in the Symmetric Phase}, version 2, Zenodo, doi:10.5281/zenodo.25604528 (2026).
+\bibitem{Griffiths} R.~B. Griffiths, \emph{Correlations in Ising ferromagnets. I}, J. Math. Phys. \textbf{8} (1967), 478--483.
+\bibitem{GriffithsII} R.~B. Griffiths, \emph{Correlations in Ising ferromagnets. II. External magnetic fields}, J. Math. Phys. \textbf{8} (1967), 484--489.
+\bibitem{GHS} R.~B. Griffiths, C.~A. Hurst and S. Sherman, \emph{Concavity of magnetization of an Ising ferromagnet in a positive external field}, J. Math. Phys. \textbf{11} (1970), 790--795.
+\bibitem{IOSV} D. Ioffe, S. Ott, S. Shlosman and Y. Velenik, \emph{Critical prewetting in the 2d Ising model}, Ann. Probab. \textbf{50} (2022), 1127--1172, arXiv:2011.11997.
+\bibitem{JK} J. Jiang and F.~R. Klausen, \emph{An upper gap for the near-critical planar Ising model}, arXiv:2612.28882v1 (2026).
+\bibitem{KadanoffCeva} L.~P. Kadanoff and H. Ceva, \emph{Determination of an operator algebra for the two-dimensional Ising model}, Phys. Rev. B \textbf{3} (1971), 3918--3939.
+\bibitem{Lebowitz} J.~L. Lebowitz, \emph{GHS and other inequalities}, Comm. Math. Phys. \textbf{35} (1974), 87--92.
+\bibitem{LybergMcCoy} I. Lyberg and B.~M. McCoy, \emph{Form factor expansion of the row and diagonal correlation functions of the two-dimensional Ising model}, J. Phys. A: Math. Theor. \textbf{40} (2007), 3329--3346, arXiv:math-ph/0612051.
+\bibitem{McCoyWuBook} B.~M. McCoy and T.~T. Wu, \emph{The two-dimensional Ising model}, Harvard University Press, Cambridge, 1973.
+\bibitem{McCoyWu} B.~M. McCoy and T.~T. Wu, \emph{Two-dimensional Ising field theory in a magnetic field: Breakup of the cut in the two-point function}, Phys. Rev. D \textbf{18} (1978), 1259--1267.
+\bibitem{NewmanGauss} C.~M. Newman, \emph{Gaussian correlation inequalities for ferromagnets}, Z. Wahrsch. verw. Gebiete \textbf{33} (1975), 75--93.
+\bibitem{PalmerTracy} J. Palmer and C. Tracy, \emph{Two-dimensional Ising correlations: convergence of the scaling limit}, Adv. in Appl. Math. \textbf{2} (1981), 329--388.
+\bibitem{Rutkevich} S.~B. Rutkevich, \emph{Formfactor perturbation expansions and confinement in the Ising field theory}, J. Phys. A \textbf{42} (2009), 304025, arXiv:0901.1571.
+\bibitem{WitteForrester} N.~S. Witte and P.~J. Forrester, \emph{Fredholm determinant evaluations of the Ising model diagonal correlations and their $\lambda$-generalisation}, Stud. Appl. Math. \textbf{128} (2012), 183--223, arXiv:1105.4389.
+\bibitem{WMTB} T.~T. Wu, B.~M. McCoy, C.~A. Tracy and E. Barouch, \emph{Spin-spin correlation functions for the two-dimensional Ising model: exact theory in the scaling region}, Phys. Rev. B \textbf{13} (1976), 316--374.
+\end{thebibliography}
+\end{document}
