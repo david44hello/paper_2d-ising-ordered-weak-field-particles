@@ -1,5 +1,5 @@
 <!-- LIVE-LINKS-START -->
-**Lean 4 and nanoda independently checked the proofs. Comparator checked all 17 numbered results against their Lean statements.**
+**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
 
 All main theorems of the paper are proved given the cited inputs below, with no custom Lean axioms. The matrix element in Theorem 1.1(i) is proved for every Hilbert realization with a unit vacuum, orthogonal energy–momentum projections annihilating the vacuum away from the origin, and the stated joint law of the centered field. Identifying the physical field as such a realization is outside the formalization.
 
