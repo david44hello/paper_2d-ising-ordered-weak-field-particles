@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "IsingWeakFieldParticles.Paper.Statements",
+  "definition_names": [],
+  "theorem_names": [
+    "IsingWeakFieldParticles.Paper.theorem_1_1",
+    "IsingWeakFieldParticles.Paper.corollary_1_2",
+    "IsingWeakFieldParticles.Paper.proposition_2_1",
+    "IsingWeakFieldParticles.Paper.proposition_2_2",
+    "IsingWeakFieldParticles.Paper.lemma_2_3",
+    "IsingWeakFieldParticles.Paper.lemma_2_4",
+    "IsingWeakFieldParticles.Paper.lemma_2_5",
+    "IsingWeakFieldParticles.Paper.lemma_3_1",
+    "IsingWeakFieldParticles.Paper.corollary_3_2",
+    "IsingWeakFieldParticles.Paper.lemma_3_3",
+    "IsingWeakFieldParticles.Paper.lemma_3_4",
+    "IsingWeakFieldParticles.Paper.theorem_3_5",
+    "IsingWeakFieldParticles.Paper.theorem_4_1",
+    "IsingWeakFieldParticles.Paper.proposition_4_2",
+    "IsingWeakFieldParticles.Paper.lemma_4_3",
+    "IsingWeakFieldParticles.Paper.lemma_4_4",
+    "IsingWeakFieldParticles.Paper.lemma_4_5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

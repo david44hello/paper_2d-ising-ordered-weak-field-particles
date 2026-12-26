@@ -1,0 +1,17 @@
+Copyright (C) Dave Goel 2026--now.
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+PartTwoCore/Hilbert/TensorCore.lean: the scalar product on the algebraic
+tensor product (rightInnerMultilinear to piInner_conj_symm) and norm_tprod are adapted
+from PaperLib/Analysis/InnerProductSpace/PiTensorProduct.lean of Formal Papers
+(https://github.com/google-deepmind/formal-papers), Apache License, Version 2.0.
+
+PartTwoCore/Hilbert/Ultra.lean and UltraCore.lean: the construction of the
+ultraproduct follows lean/OAI/Analysis/NuclearUltrapower/HilbertUltraproduct.lean of
+https://github.com/openai/math, Apache License, Version 2.0.
+
+PartTwoCore is derived in part from IsingCompleteness. Changes include adapting
+the source to Lean and Mathlib 4.37.1, selecting the relevant declarations,
+renaming modules and generalizing the probability spaces, momenta and towers.
+Individual files identify the source modules.
