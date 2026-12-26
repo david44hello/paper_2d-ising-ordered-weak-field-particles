@@ -1,0 +1,272 @@
+version: v0.4
+project:
+  name: >-
+    Field-visible masses and Airy bounds in the ordered planar Ising model given cited results
+  description: >-
+    Theorems 1.1 and 4.1 assume the cited scaling, spectral, form factor, correlation, duality, row, Bernstein and variational inputs.
+    The assumed inputs include exponential decay of the lattice pair multiplied by R^(1/4), uniform for large R at scaled distances at least one at coupling beta_c - 1/R.
+    At positive field u the mass gap exceeds 8. It tends to 8 as u decreases to zero.
+    For each 8 <= a < b <= 16, the supremum of the atom weights in (a,b) tends to zero as u decreases to zero.
+    For each such interval there are positive constants c, c' and u0, all depending on the interval. For 0 < u <= u0,
+    there are at least c log(1/u) distinct field-visible masses and at least c'/u particles
+    counted with multiplicity in that interval. The particle count includes all particles regardless of field visibility. For every natural N,
+    the atom count in (8,16) eventually exceeds N as u tends to zero from above.
+    For each fixed integer n >= 1 and epsilon > 0 the nth particle mass, counted with multiplicity,
+    is at most 8 + (lambda_n + epsilon) u^(2/3) for sufficiently small positive u.
+    Here lambda_n is z_n (2 M0)^(2/3) / kappa^(1/3), where -z_n is the nth negative Airy zero
+    ordered by increasing magnitude, M0 = (8 sqrt(2))^(1/8) and kappa = 4.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.PR]
+  msc2020: [82B20, 81T08, 60K35]
+sources:
+- title: "Weak Magnetic Fields Create Arbitrarily Many Stable Particles in the Ordered Planar Ising Scaling Limit"
+  authors: [Dave Goel]
+  year: 2026
+  id: 10.5281/zenodo.25630119
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25630119
+  relationship: formalizes
+  note: >-
+    The theorem numbers follow version 1. The concept DOI covers all versions.
+- title: "Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory"
+  authors: ["Dave Goel"]
+  year: 2026
+  id: "10.5281/zenodo.25599031"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25599031"
+  relationship: uses
+  note: >-
+    PartTwo, version 2, §§4.1 and 6.1. Row approximation and the direct integral of mass fibers. The planar version uses one momentum variable.
+- title: "Two-Dimensional Ising and φ⁴ Field Theories Consist Entirely of Particles in a Magnetic Field and in the Symmetric Phase"
+  authors: ["Dave Goel"]
+  year: 2026
+  id: "10.5281/zenodo.25604528"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25604528"
+  relationship: uses
+  note: >-
+    PartFour, version 2. Theorem 1.1 gives isolated particles below twice the gap. Section 3.1, H1, H2, H4 and H5(b), gives the general row data. Section 3.2 gives reconstruction. Theorem 5.1 and its proof at c = −1, u = 0 give the disordered field and its identification with the CIM limit. Equation (7.2) and Theorem 8.1 supply the ordered estimates and positive-field limit.
+- title: "Statistical Mechanics of Lattice Systems"
+  authors: ["S. Friedli","Y. Velenik"]
+  year: 2017
+  id: "10.1017/9781316882603"
+  type: book
+  location: "https://doi.org/10.1017/9781316882603"
+  relationship: uses
+  note: >-
+    Chapters 3 and 6, in particular Theorem 6.58 on extremality and tail triviality. Clustering is used in the extremal plus phase.
+- title: "Fredholm determinant evaluations of the Ising model diagonal correlations and their λ-generalisation"
+  authors: ["N. S. Witte","P. J. Forrester"]
+  year: 2012
+  id: "10.1111/j.1467-9590.2011.00534.x"
+  type: paper
+  location: "https://doi.org/10.1111/j.1467-9590.2011.00534.x"
+  relationship: uses
+  note: >-
+    Equations (1.12) and (1.14), low-temperature diagonal series. Equations (1.15) and (1.16) give the high-temperature normalization.
+- title: "Universality of spin correlations in the Ising model on isoradial graphs"
+  authors: ["D. Chelkak","K. Izyurov","R. Mahfouf"]
+  year: 2023
+  id: "10.1214/22-AOP1595"
+  type: paper
+  location: "https://doi.org/10.1214/22-AOP1595"
+  relationship: uses
+  note: >-
+    Theorem 1.1 and Remark 1.2 with the square-lattice coupling in (1.1) and (1.3). The coupling asymptotic and pair limit are assumed for every real mass parameter. Continuity in the parameter is assumed at −2 and 2.
+- title: "Bernstein Functions"
+  authors: ["R. L. Schilling","R. Song","Z. Vondraček"]
+  year: 2012
+  id: "10.1515/9783110269338"
+  type: book
+  location: "https://doi.org/10.1515/9783110269338"
+  relationship: uses
+  note: >-
+    Chapter 1, Theorem 1.4, and Chapter 4 on positive definite functions. The input uses the continuous finite-difference formulation of Bernstein's theorem.
+- title: "Lectures on mathematical foundations of QFT"
+  authors: ["W. Dybalski"]
+  year: 2018
+  id: "https://wdybalski.faculty.wmi.amu.edu.pl/Notes-QFT41.pdf"
+  type: paper
+  location: "https://wdybalski.faculty.wmi.amu.edu.pl/Notes-QFT41.pdf"
+  relationship: uses
+  note: >-
+    Theorem 3.1, the Källén–Lehmann representation. The planar convention integrates one spatial momentum with mass as the spectral parameter. The Euclidean field packet uses the Fourier–Laplace transform.
+- title: "Spin-spin correlation functions for the two-dimensional Ising model: Exact theory in the scaling region"
+  authors: ["T. T. Wu","B. M. McCoy","C. A. Tracy","E. Barouch"]
+  year: 1976
+  id: "10.1103/PhysRevB.13.316"
+  type: paper
+  location: "https://doi.org/10.1103/PhysRevB.13.316"
+  relationship: uses
+  note: >-
+    Pages 316–374, high-temperature scaling pair at large distance. For the diagonal normalization see also Witte and Forrester (1.15)–(1.16), Proposition 2.3, first term. The leading one-particle term is used as a ratio limit, with prefactor 2 M₀² in the normalization of the paper.
+- title: "Two-dimensional Ising correlations: Convergence of the scaling limit"
+  authors: ["J. Palmer","C. Tracy"]
+  year: 1981
+  id: "10.1016/0196-8858(81)90010-5"
+  type: paper
+  location: "https://doi.org/10.1016/0196-8858(81)90010-5"
+  relationship: uses
+  note: >-
+    Sections 4 and 5, disordered scaling correlations. Used with the high-temperature asymptotic of Wu, McCoy, Tracy and Barouch.
+- title: "Determination of an Operator Algebra for the Two-Dimensional Ising Model"
+  authors: ["L. P. Kadanoff","H. Ceva"]
+  year: 1971
+  id: "10.1103/PhysRevB.3.3918"
+  type: paper
+  location: "https://doi.org/10.1103/PhysRevB.3.3918"
+  relationship: uses
+  note: >-
+    Pages 3918–3939, disorder operators and dual spin correlations at zero field, with the odd plaquettes as endpoints. For the two-endpoint identity see also Fradkin, Disorder Operators and their Descendants, arXiv:1610.05780, equation (2.7) in the thermodynamic limit.
+- title: "Disorder Operators and Their Descendants"
+  authors: ["E. Fradkin"]
+  year: 2017
+  id: "arXiv:1610.05780"
+  type: paper
+  location: "https://arxiv.org/abs/1610.05780"
+  relationship: uses
+  note: >-
+    Section 2, equation (2.7) in the preprint. This gives the two-endpoint spin and disorder relation in the thermodynamic limit.
+- title: "Correlations in Ising Ferromagnets. I"
+  authors: ["R. B. Griffiths"]
+  year: 1967
+  id: "10.1063/1.1705219"
+  type: paper
+  location: "https://doi.org/10.1063/1.1705219"
+  relationship: uses
+  note: >-
+    Pages 478–483. Nonnegative covariance of two spin pairs at zero field gives the four-spin lower bound used with duality in lebowitz_four_bound.
+- title: "Correlations in Ising Ferromagnets. II. External Magnetic Fields"
+  authors: ["R. B. Griffiths"]
+  year: 1967
+  id: "10.1063/1.1705220"
+  type: paper
+  location: "https://doi.org/10.1063/1.1705220"
+  relationship: uses
+  note: >-
+    Page 484, nonnegative two-spin correlation and nonnegative covariance of two spin pairs. The four-spin lower bound uses the zero-field result in Part I, pp. 478–483, DOI 10.1063/1.1705219.
+- title: "GHS and other inequalities"
+  authors: ["J. L. Lebowitz"]
+  year: 1974
+  id: "10.1007/BF01646608"
+  type: paper
+  location: "https://doi.org/10.1007/BF01646608"
+  relationship: uses
+  note: >-
+    Section 2, p. 91, Remarks (i) following the proof, equation (2.3). Nonpositivity of the fourth Ursell function at zero field gives the upper bound for two intervals and for a single row.
+- title: "Gaussian correlation inequalities for ferromagnets"
+  authors: ["C. M. Newman"]
+  year: 1975
+  id: "10.1007/BF00538350"
+  type: paper
+  location: "https://doi.org/10.1007/BF00538350"
+  relationship: uses
+  note: >-
+    Theorem 1 and its Gaussian pairing consequence. The input sums over ordered enumerations, which can only enlarge the pairing bound.
+- title: "The Dirichlet problem for perturbed Stark operators in the half-line"
+  authors: ["J. H. Toloza","A. Uribe"]
+  year: 2022
+  id: "arXiv:2205.09275"
+  type: paper
+  location: "https://arxiv.org/abs/2205.09275"
+  relationship: uses
+  note: >-
+    Page 2, unperturbed Dirichlet operator. Rescale its Airy zeros to the coefficients of the half-line form.
+- title: "Methods of Modern Mathematical Physics IV: Analysis of Operators"
+  authors: ["M. Reed","B. Simon"]
+  year: 1978
+  id: "ISBN:9780125850049"
+  type: book
+  location: "https://books.google.com/books?vid=ISBN9780125850049"
+  relationship: uses
+  note: >-
+    Chapter XIII, §1, variational characterization of eigenvalues. Applied to the Friedrichs form with smooth compactly supported form core on the open half-line.
+related_formalizations:
+- id: https://github.com/openai/math/commit/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: builds-on
+  note: >-
+    The Hilbert ultraproduct construction is adapted from HilbertUltraproduct.lean.
+    It is used in the passage from lattice rows to simultaneous continuum vectors.
+- id: https://github.com/google-deepmind/formal-papers/commit/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7
+  relationship: builds-on
+  note: >-
+    The vague compactness library supplies subsequences of weighted spectral measures.
+    The Ising comparison and identification of the limiting measure are proved here.
+- id: https://github.com/Amoiner/ising-overlap-poles/commit/c68fcd519a1e92b0cdffdcf2f47e12197ba61faf
+  relationship: builds-on
+  note: >-
+    A symmetric Perron–Frobenius argument from CylinderTransfer.lean is used for the
+    lattice transfer estimates. The MIT notice is retained.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Stable particles in the ordered planar Ising scaling limit given cited results
+  abstract: >-
+    For each fixed interval (a,b) with 8 <= a < b <= 16 there are positive constants c, c' and u0
+    depending on the interval. For every 0 < u <= u0 the interval contains at least c log(1/u)
+    distinct atoms of the field spectral measure
+    and at least c'/u particles counted with multiplicity.
+    For every fixed n >= 1 and every positive epsilon, the nth smallest particle mass, counted with multiplicity, is at most 8 + (lambda_n + epsilon) u^(2/3) for all sufficiently small positive u.
+    Here lambda_n = z_n (2 M0)^(2/3) / 4^(1/3), where -z_n is the nth negative Airy zero in increasing order of magnitude and M0 = (8 sqrt(2))^(1/8).
+    These statements are conditional on named scaling, spectral, form factor, duality, correlation, row and
+    variational hypotheses and on Bernstein's theorem.
+status:
+  scope: >-
+    Theorem 1.1 (all five parts) and Theorem 4.1 (both parts). The other fifteen numbered results remain in the library. The inputs include prior preprints on scaling and spectral theory, classical
+    results for Ising correlations, Bernstein's representation theorem and the Airy variational principle.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    A common fiber space serves all positive fields. Multiplicity is the dimension of a mass eigenspace in this fiber.
+    For each positive u and every atom of rho_u in (8,16], Lean proves positive momentum-integrated
+    projected weight for a smooth compactly supported positive-time test.
+    For that test it proves a nonzero vacuum-to-particle matrix element in every Hilbert realization (K : Type) satisfying
+    the joint law of the centered field, with a unit vacuum and orthogonal energy-momentum projections that annihilate the vacuum away from the origin. Identifying the physical field as such a realization lies outside the Lean theorem. The diagonal estimate uses the Witte and Forrester series,
+    and the influence estimate uses reflections and Ginibre's inequality. The trial form uses a fixed
+    free ultrafilter. The underlying cited constructions are hypotheses.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: IsingWeakFieldParticles
+  statements:
+  - source: >-
+      Theorem 1.1. Given all data in PublishedTrialInputs (scaling, spectral, form factor, Bernstein, row, duality, correlation and Airy inputs), the strict gap, finite spectrum, field overlap in every realization of the stated joint law with the vacuum projection conditions, limit at zero, vanishing atom weights, two counting bounds and upper bounds for the leading mass shifts.
+    lean: IsingWeakFieldParticles.Paper.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 4.1. Given PublishedTrialInputs, for each integer n >= 1 and epsilon > 0 at least n particles counted with multiplicity have masses below 8 + (lambda_n + epsilon) u^(2/3) for sufficiently small positive u. For n = 1 the gap lies between 8 and this bound. For each 8 <= a < b <= 16 there are positive c and u0 depending on the interval such that (a,b) contains at least ceil(c/u) particles with multiplicity whenever 0 < u <= u0.
+    lean: IsingWeakFieldParticles.Paper.theorem_4_1
+    module: RegistryChallenge
+    status: proved

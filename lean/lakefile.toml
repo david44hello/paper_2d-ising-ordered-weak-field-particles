@@ -1,0 +1,37 @@
+name = "IsingWeakFieldParticles"
+version = "0.1.0"
+defaultTargets = ["IsingWeakFieldParticles", "RegistrySolution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "FoundationA"
+globs = ["FoundationA.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+weakLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "PartTwoCore"
+globs = ["PartTwoCore.Fibers.Trial", "PartTwoCore.Spectral.+", "PartTwoCore.Rows.+",
+  "PartTwoCore.Hilbert.+", "PartTwoCore.Definitions", "PartTwoCore.Embedding"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+weakLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "IsingWeakFieldParticles"
+globs = ["IsingWeakFieldParticles", "IsingWeakFieldParticles.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+weakLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "RegistryChallenge"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+weakLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "RegistrySolution"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+weakLeanArgs = ["-j1"]

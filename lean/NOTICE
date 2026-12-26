@@ -1,0 +1,19 @@
+Copyright (C) Dave Goel 2026–now.
+The original work in this distribution is licensed under the Apache License 2.0.
+Third-party notices and license terms remain in the corresponding files.
+
+The finite-spin proofs adapt CriticalGlauber by Dave Goel (Apache 2.0).
+FoundationA/Perron.lean adapts the symmetric Perron–Frobenius argument from
+IsingDfinite.CylinderTransfer. Copyright (c) 2026 Repository Contributors.
+The MIT license text is retained in the file.
+https://github.com/Amoiner/ising-overlap-poles/blob/c68fcd519a1e92b0cdffdcf2f47e12197ba61faf/lean/IsingDfinite/CylinderTransfer.lean
+
+The vague compactness results in IsingWeakFieldParticles/Support/VagueCompactness.lean
+come from PaperLib/MeasureTheory/Measure/VagueCompactness.lean in Google DeepMind's
+Formal Papers repository (Apache 2.0). The module header records this attribution.
+https://github.com/google-deepmind/formal-papers
+
+The ultraproduct construction in PartTwoCore/Hilbert/Ultra.lean and UltraCore.lean
+follows OAI/Analysis/NuclearUltrapower/HilbertUltraproduct.lean in the
+repository linked below (Apache 2.0). See PartTwoCore/NOTICE for source details.
+https://github.com/openai/math
